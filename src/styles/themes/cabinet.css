@@ -3,13 +3,13 @@
   --direction-wall:
     linear-gradient(121deg, transparent 15%, light-dark(#ffffff69,#c7daff15) 15.3%, transparent 28% 67%, light-dark(#ffffff65,#f4daff12) 68%, transparent 84%),
     linear-gradient(127deg, light-dark(#c9edf6d9,#193945bc), light-dark(#d6dcf9ca,#3136539c) 45%, light-dark(#eee1f4c7,#47344fa6) 76%, light-dark(#b9e9e6dd,#254842c7)),
-    url(assets/nocturne.jpg);
+    url(../../../assets/nocturne.jpg);
   --day-top:250 252 255; --day-bottom:205 214 242; --day-paper:250 251 255; --day-ink:#272d40;
   --night-top:65 71 99; --night-bottom:39 43 63; --night-paper:48 31 57;
   --cabinet-line:light-dark(#d5d7e5,#575d73);
 }
 .ledger {
-  --direction-wall:linear-gradient(125deg,light-dark(#ebf6fbc7,#182c4999),light-dark(#c8dff3ad,#162338a8)),url(assets/facet.jpg);
+  --direction-wall:linear-gradient(125deg,light-dark(#ebf6fbc7,#182c4999),light-dark(#c8dff3ad,#162338a8)),url(../../../assets/facet.jpg);
   --day-top:248 252 255; --day-bottom:178 202 224; --day-paper:252 253 255; --day-ink:#253545;
   --night-top:70 93 115; --night-bottom:34 54 72; --night-paper:29 43 56;
   --cabinet-line:light-dark(#b5c8d8,#506779);

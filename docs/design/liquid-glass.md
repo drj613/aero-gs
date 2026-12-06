@@ -105,7 +105,7 @@ In Apple's accessibility demonstration, **Reduce Transparency** makes glass fros
 
 Give Iris solid collection cards so the title, metadata, and thumbnail stay readable together. Put glass on the toolbar and the grid/list segmented control. Over a photograph, the Open button can act as a small lens while the caption sits on a backed panel. [Apple’s material placement guidance][materials]
 
-Keep a visible focus outline as the keyboard moves between controls. Keep the chosen segment marked after release and end the press highlight when contact ends. With reduced motion, move the indicator directly to its destination. With reduced transparency, give the control a solid face and a contrasting edge. [Gallery lens styles](../../lens.css)
+Keep a visible focus outline as the keyboard moves between controls. Keep the chosen segment marked after release and end the press highlight when contact ends. With reduced motion, move the indicator directly to its destination. With reduced transparency, give the control a solid face and a contrasting edge. [Gallery lens styles](../../src/styles/components/lens.css)
 
 ### Avoid
 
@@ -124,7 +124,7 @@ These are CSS choices for the gallery. The Iris values are starting settings for
 | Iris shape | 17 px window radius and 9 px button radius. |
 | Keyboard focus | Specimen buttons use a 3 px outline with a 2 px offset. Put the outline inside the edge when a clipped row would hide it. |
 
-[Gallery preset values](../../new-directions.js) · [Specimen focus styles](../../specimens.css) · [Iris typography and row outlines](../../cabinet.css)
+[Gallery preset values](../../src/scripts/themes/new-directions.js) · [Specimen focus styles](../../src/styles/components/specimens.css) · [Iris typography and row outlines](../../src/styles/themes/cabinet.css)
 
 [materials]: https://developer.apple.com/design/human-interface-guidelines/materials
 [color]: https://developer.apple.com/design/human-interface-guidelines/color

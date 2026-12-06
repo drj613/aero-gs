@@ -1,5 +1,5 @@
 .xpg-hillside {
-  --direction-wall:linear-gradient(light-dark(#fff2,#172d3ab8),light-dark(#eddebc12,#142733b3)),url(assets/meadow.jpg);
+  --direction-wall:linear-gradient(light-dark(#fff2,#172d3ab8),light-dark(#eddebc12,#142733b3)),url(../../../assets/meadow.jpg);
   --xp-shell: light-dark(#1357b8,#193f79);
   --xp-trim: light-dark(#bdd4f7,#293d5a);
   --day-paper: 249 248 239;

@@ -1,6 +1,31 @@
-# Prism Studio
+# Prism Studio (`xpg-designsystem`)
 
-Open [index.html](index.html) in a browser. The workbench and its example components run from disk.
+A zero-build material playground and component system workbench exploring blends of **Windows XP Luna**, **Windows 7 Aero**, and **Apple Liquid Glass**.
+
+## Quick start
+
+- **Open from disk:** open [index.html](index.html) directly in a browser.
+- **Local dev server:** `npm run dev` (serves at `http://127.0.0.1:4173`, override with `PORT=...`).
+- **Verify links & script syntax:** `npm run check`.
+
+## Project structure
+
+```text
+├── index.html                  # Workbench entry point (loads stylesheets/scripts in cascade order)
+├── assets/                     # Bundled offline wallpapers, thumbnails, and icons
+├── docs/design/                # Source briefs (Windows XP, Windows 7 Aero, Liquid Glass) & theme notes
+├── scripts/                    # Zero-dependency local dev server & integrity check
+└── src/
+    ├── styles/
+    │   ├── workbench/          # studio.css, appearance.css, workbench.css
+    │   ├── components/         # specimens.css, catalog.css, lens.css, export.css
+    │   └── themes/             # cabinet.css, xp-glass.css, examples.css
+    └── scripts/
+        ├── engine/             # lens.js (SVG displacement), materials.js (19 fine controls)
+        ├── themes/             # new-directions.js, xp-glass.js
+        ├── components/         # specimens.js, export.js, catalog.js
+        └── workbench/          # prototype.js
+```
 
 ## Component examples
 
@@ -46,7 +71,7 @@ The material-influence sliders keep the layout and signature controls of the cho
 
 A manual adjustment travels with the source mix. Moving a source changes each fine control relative to its authored starting value. Values stop at their displayed limits. Use the reset arrow beside a fine control to clear its adjustment or the mixer’s Reset button to restore the direction.
 
-Each direction has its own draft. Save mix keeps a named copy of the macro values, fine adjustments, and accent in this browser. Existing three-slider saves open with fine values derived from their original macro settings. Copy recipe includes all 19 resolved values, the accent, and the appearance. Unsaved edits last until reload. The preset values and per-source influences are in [materials.js](materials.js), [prototype.js](prototype.js), and [new-directions.js](new-directions.js).
+Each direction has its own draft. Save mix keeps a named copy of the macro values, fine adjustments, and accent in this browser. Existing three-slider saves open with fine values derived from their original macro settings. Copy recipe includes all 19 resolved values, the accent, and the appearance. Unsaved edits last until reload. The preset values and per-source influences are in [materials.js](src/scripts/engine/materials.js), [prototype.js](src/scripts/workbench/prototype.js), [new-directions.js](src/scripts/themes/new-directions.js), and [xp-glass.js](src/scripts/themes/xp-glass.js).
 
 ## Comparing appearances
 

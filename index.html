@@ -11,7 +11,18 @@ try {
   }
 } catch {}
 </script>
-<title>Prism Studio · Material playground</title><link rel="icon" href="assets/prism.svg"><link rel="stylesheet" href="studio.css"><link rel="stylesheet" href="appearance.css"><link rel="stylesheet" href="workbench.css"><link rel="stylesheet" href="specimens.css"><link rel="stylesheet" href="catalog.css"><link rel="stylesheet" href="lens.css"><link rel="stylesheet" href="export.css"><link rel="stylesheet" href="cabinet.css"><link rel="stylesheet" href="xp-glass.css"><link rel="stylesheet" href="examples.css">
+<title>Prism Studio · Material playground</title>
+<link rel="icon" href="assets/prism.svg">
+<link rel="stylesheet" href="src/styles/workbench/studio.css">
+<link rel="stylesheet" href="src/styles/workbench/appearance.css">
+<link rel="stylesheet" href="src/styles/workbench/workbench.css">
+<link rel="stylesheet" href="src/styles/components/specimens.css">
+<link rel="stylesheet" href="src/styles/components/catalog.css">
+<link rel="stylesheet" href="src/styles/components/lens.css">
+<link rel="stylesheet" href="src/styles/components/export.css">
+<link rel="stylesheet" href="src/styles/themes/cabinet.css">
+<link rel="stylesheet" href="src/styles/themes/xp-glass.css">
+<link rel="stylesheet" href="src/styles/themes/examples.css">
 </head>
 <body>
 <header class="mast"><div class="mast-inner"><a class="brand" href="./index.html"><img src="assets/prism.svg" alt="">Prism Studio</a><span class="mast-divider"></span><span class="brand-sub">Design workbench</span><nav aria-label="Workspace"><button id="work-tab" class="nav active">Playground</button><button id="saved-tab" class="nav">Saved mixes <span id="count">0</span></button></nav>
@@ -34,5 +45,12 @@ try {
 <section id="saved" hidden><div class="intro"><div><h1>Saved mixes<span>.</span></h1><p>Your saved directions and material settings on this device.</p></div><button class="secondary" id="back">Back to playground</button></div><div id="saved-list"></div></section>
 </main>
 <dialog id="modal" aria-labelledby="modal-title"><div class="modal-head"><h2 id="modal-title"></h2><select class="example-picker" id="modal-example" aria-label="Component example in dialog"></select><button class="icon-button" aria-label="Close dialog" id="close"><i data-icon="close"></i></button></div><div id="modal-body"></div></dialog>
-<script src="lens.js"></script><script src="materials.js"></script><script src="new-directions.js"></script><script src="xp-glass.js"></script><script src="specimens.js"></script><script src="export.js"></script><script src="catalog.js"></script><script src="prototype.js"></script>
+<script src="src/scripts/engine/lens.js"></script>
+<script src="src/scripts/engine/materials.js"></script>
+<script src="src/scripts/themes/new-directions.js"></script>
+<script src="src/scripts/themes/xp-glass.js"></script>
+<script src="src/scripts/components/specimens.js"></script>
+<script src="src/scripts/components/export.js"></script>
+<script src="src/scripts/components/catalog.js"></script>
+<script src="src/scripts/workbench/prototype.js"></script>
 </body></html>
