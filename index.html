@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<script>
+try {
+  const preference = localStorage.getItem('prism-studio-appearance');
+  if (preference === 'light' || preference === 'dark') {
+    document.documentElement.dataset.appearance = preference;
+  }
+} catch {}
+</script>
+<title>Prism Studio · Material playground</title><link rel="icon" href="assets/prism.svg"><link rel="stylesheet" href="studio.css"><link rel="stylesheet" href="appearance.css"><link rel="stylesheet" href="workbench.css"><link rel="stylesheet" href="specimens.css"><link rel="stylesheet" href="catalog.css"><link rel="stylesheet" href="lens.css"><link rel="stylesheet" href="export.css"><link rel="stylesheet" href="cabinet.css"><link rel="stylesheet" href="xp-glass.css"><link rel="stylesheet" href="examples.css">
+</head>
+<body>
+<header class="mast"><div class="mast-inner"><a class="brand" href="./index.html"><img src="assets/prism.svg" alt="">Prism Studio</a><span class="mast-divider"></span><span class="brand-sub">Design workbench</span><nav aria-label="Workspace"><button id="work-tab" class="nav active">Playground</button><button id="saved-tab" class="nav">Saved mixes <span id="count">0</span></button></nav>
+<label class="appearance-picker"><span>Appearance</span>
+<select id="appearance"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select>
+</label></div></header>
+<main>
+<section id="work">
+<div class="intro"><div><h1>Material playground<span>.</span></h1><p>Choose a direction, then shape its surfaces, lighting, and controls.</p></div><button class="secondary" id="compare"><i data-icon="compare"></i>Compare</button></div>
+<aside class="panel library"><div class="section-head"><h2>Directions <span id="direction-count" class="tiny"></span></h2>
+<div class="family-picker" role="group" aria-label="Design sources"><button data-family="original">Three-source mixes</button><button data-family="glass">Aero + Glass</button><button data-family="xp-glass">XP + Glass</button></div></div><div id="choices"></div></aside>
+<div class="workbench">
+<section class="panel preview"><div class="section-head"><h2><span class="status-dot"></span>Live preview</h2><div class="row"><select class="example-picker" id="example" aria-label="Component example"></select><button class="icon-button" id="expand" aria-label="Expand preview"><i data-icon="expand"></i></button></div></div><div id="scene"></div><div class="preview-caption"><div><h3 id="preview-name"></h3><p id="preview-design"></p></div></div></section>
+<section class="panel mixer"><div class="section-head"><h2><i data-icon="sliders"></i>Mix controls</h2><button class="text-button" id="reset"><i data-icon="reset"></i>Reset</button></div>
+<div class="controls"><h3 class="control-heading">Material influences</h3><p class="mix-hint">Each source tunes the materials independently. Values can total more than 100%. The layout and signature controls stay with the direction.</p><div class="blends" id="blends"></div></div>
+<div class="fine-controls"><h3 class="control-heading">Fine controls</h3><div id="control-groups" aria-label="Fine control groups" role="group"></div><div id="fine-sliders"></div></div>
+<div class="accents"><h3>Accent color</h3><div id="colors"></div></div>
+<div class="mix-footer"><span id="mix-status" role="status"></span><div class="row"><button class="text-button" id="recipe">Copy recipe</button><button class="primary" id="save"><i data-icon="plus"></i>Save mix</button></div></div></section></div>
+</section>
+<section id="saved" hidden><div class="intro"><div><h1>Saved mixes<span>.</span></h1><p>Your saved directions and material settings on this device.</p></div><button class="secondary" id="back">Back to playground</button></div><div id="saved-list"></div></section>
+</main>
+<dialog id="modal" aria-labelledby="modal-title"><div class="modal-head"><h2 id="modal-title"></h2><select class="example-picker" id="modal-example" aria-label="Component example in dialog"></select><button class="icon-button" aria-label="Close dialog" id="close"><i data-icon="close"></i></button></div><div id="modal-body"></div></dialog>
+<script src="lens.js"></script><script src="materials.js"></script><script src="new-directions.js"></script><script src="xp-glass.js"></script><script src="specimens.js"></script><script src="export.js"></script><script src="catalog.js"></script><script src="prototype.js"></script>
+</body></html>

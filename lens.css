@@ -1,0 +1,179 @@
+/* Content stays backed. Only the photo action samples the image underneath it. */
+.scene {
+  --lens-pigment: color-mix(in srgb,var(--accent) 12%,var(--paper));
+  --photo-wash: color-mix(in srgb,var(--lens-pigment) calc(86% - 30% * var(--response)),transparent);
+  --lens-line: light-dark(rgb(30 46 62 / .22), rgb(238 250 255 / calc(.28 + .48 * var(--rim-strength))));
+  --lens-shadow: light-dark(rgb(20 35 53 / .22), rgb(0 0 0 / .48));
+  --lens-face: linear-gradient(155deg, rgb(255 255 255 / calc(.14 + var(--gloss) * .4)), transparent 46%),
+    linear-gradient(5deg, color-mix(in srgb,var(--accent) 24%,var(--paper)), var(--paper));
+  --lens-relief: inset 0 1px 0 var(--edge), inset 0 -1px 0 var(--lens-line), 0 2px 5px var(--lens-shadow);
+  --settle: calc(var(--response) * 260ms) cubic-bezier(.2,.85,.32,1.13);
+}
+.sheet-media > .optic-photo {
+  --offset: 8px;
+  position:relative; display:block; padding:0; width:100%; flex:1 0 var(--thumbnail-height);
+  min-height:var(--thumbnail-height); container-type:size; overflow:hidden;
+}
+.sheet-media .optic-photo img {
+  position:absolute; width:100%; height:100%; inset:0; display:block; object-fit:cover;
+}
+.photo-lens {
+  position:absolute; right:var(--offset); bottom:var(--offset); overflow:hidden; isolation:isolate;
+  border-radius:max(4px,var(--button-radius)); color:var(--spec-ink); background:var(--lens-pigment);
+  box-shadow:0 2px 6px #09121c57;
+}
+.photo-filter,.photo-sample { position:absolute; inset:0; overflow:hidden; pointer-events:none; }
+.photo-filter { filter:var(--photo-filter); }
+.photo-sample { transform:scale(var(--lens-zoom)); }
+.sheet-media .photo-sample img {
+  inset:auto calc(0px - var(--offset)) calc(0px - var(--offset)) auto;
+  width:100cqw; height:100cqh; max-width:none;
+}
+.photo-action {
+  position:relative; display:flex; align-items:center; justify-content:center; gap:6px;
+  min-height:calc(var(--hit) - 4px); padding:3px 10px; border-radius:inherit;
+  background:linear-gradient(155deg,rgb(255 255 255 / calc(var(--gloss) * .4)),transparent 40%),var(--photo-wash);
+  box-shadow:inset 0 0 0 1px light-dark(#ffffff63,#ffffffa1),inset 0 1px 0 var(--edge);
+  color:var(--spec-ink); font-size:12px; font-weight:650;
+}
+.photo-action .icon { width:13px; height:13px; }
+.sheet-media:active .photo-sample { transform:scale(calc(var(--lens-zoom) + .16 * var(--response))); }
+.sheet-media:hover .photo-action,.sheet-media:focus-visible .photo-action { box-shadow:inset 0 0 0 1px white; }
+.sheet-cards > :is(.sheet-summary,.sheet-metric) {
+  border-color:var(--lens-line); box-shadow:0 2px calc(2px + var(--lift) * .16) light-dark(#192a3c14,#0003);
+}
+
+/* The text copy is clipped by the traveling selection. Tab buttons keep focus and names. */
+.sheet-tabs,.view-switch {
+  --selection:0; --pad:3px;
+  position:relative; isolation:isolate; align-items:center; gap:0; padding:var(--pad);
+  border:1px solid var(--line-ink); border-radius:calc(var(--button-radius) + var(--pad));
+  background:var(--face); box-shadow:inset 0 1px 2px var(--lens-shadow);
+}
+.sheet-tabs { display:grid; width:min(100%,220px); grid-template-columns:1fr 1fr; }
+.sheet-tabs:has([data-sheet-tab="Activity"][aria-selected="true"]),
+.view-switch:has([data-view="list"][aria-pressed="true"]) { --selection:1; }
+.sheet-tabs button,.sheet-tabs button[aria-selected=true],
+.view-switch button,.view-switch button[aria-pressed=true] {
+  border:0; border-radius:var(--button-radius); box-shadow:none; background:transparent;
+  font-weight:600; color:var(--spec-ink);
+}
+.tab-lens,.view-switch::before {
+  position:absolute; top:var(--pad); bottom:var(--pad); left:var(--pad);
+  width:calc(50% - var(--pad)); border-radius:var(--button-radius);
+  pointer-events:none; transform:translateX(calc(100% * var(--selection)));
+  background:var(--lens-face); box-shadow:var(--lens-relief), inset 0 0 0 1px var(--lens-line);
+}
+.tab-lens { overflow:hidden; }
+.tab-labels {
+  display:grid; grid-template-columns:1fr 1fr; width:200%; height:100%; align-items:center; text-align:center;
+  transform:translateX(calc(-50% * var(--selection))); color:var(--spec-ink); font-size:12px; font-weight:700;
+}
+.sheet-tabs:has(button:focus-visible) .tab-lens { outline:2px solid var(--signal); outline-offset:-2px; }
+.view-switch::before { content:''; z-index:-1; }
+
+.lens-range { position:relative; display:block; height:28px; margin-top:3px; }
+.range-path {
+  position:absolute; inset:50% 12px auto; height:6px; margin-top:-3px;
+  --range-position:calc(var(--range-fraction) * 100%);
+  --track-ink:repeating-linear-gradient(90deg,transparent 0 11px,rgb(255 255 255 / .5) 11px 12px),
+    linear-gradient(90deg,var(--signal) var(--range-position),var(--line-ink) var(--range-position));
+  container-type:inline-size; border-radius:10px; background:var(--track-ink); box-shadow:inset 0 1px 2px #0002;
+}
+.range-optic {
+  position:absolute; inset:0; overflow:hidden; border-radius:inherit; opacity:0;
+  filter:var(--photo-filter); transform:scale(var(--lens-zoom));
+}
+.range-image {
+  position:absolute; width:100cqw; height:6px; top:calc(50% - 3px);
+  left:calc(50% - var(--range-fraction) * 100cqw); background:var(--track-ink);
+}
+.lens-range:has(input:active) .range-optic { opacity:.88; }
+.range-thumb {
+  position:absolute; overflow:hidden; top:50%; left:var(--range-position); width:24px; height:16px;
+  border-radius:max(4px,var(--button-radius)); transform:translate(-50%,-50%);
+  background:var(--lens-face); box-shadow:var(--lens-relief),0 0 0 1px var(--lens-line);
+}
+.lens-range input[type=range] {
+  position:absolute; inset:0; width:100%; height:100%; margin:0; opacity:0; cursor:pointer;
+  appearance:none; background:transparent;
+}
+.lens-range input::-webkit-slider-thumb { appearance:none; width:24px; height:26px; }
+.lens-range input::-moz-range-thumb { width:24px; height:26px; border:0; }
+.lens-range:has(input:focus-visible) { outline:2px solid var(--signal); outline-offset:1px; border-radius:var(--button-radius); }
+.lens-range:has(input:active) .range-thumb {
+  transform:translate(-50%,-50%) scale(calc(1 + var(--response)*.68),calc(1 + var(--response)*.3));
+  background:linear-gradient(var(--edge),transparent 48%,var(--crown)),
+    color-mix(in srgb,var(--paper) 35%,transparent);
+  backdrop-filter:contrast(1.12); box-shadow:inset 0 0 0 1px var(--edge),0 2px 4px var(--lens-shadow);
+}
+.switch-line input { box-sizing:border-box; box-shadow:inset 0 1px 2px #0002; }
+.switch-line input::after,.switch-line input:checked::after {
+  background:linear-gradient(#fff,#dce4ed); box-shadow:0 0 0 1px var(--lens-line),0 1px 2px var(--lens-shadow);
+}
+.switch-line input:active::after {
+  background:linear-gradient(120deg,var(--edge),transparent),color-mix(in srgb,var(--paper) 48%,transparent);
+  scale:calc(1 + var(--response) * .28);
+}
+prism-specimen .demo-button { position:relative; isolation:isolate; }
+prism-specimen .demo-button:not(.quiet,.outlined,.danger):not(:disabled) {
+  box-shadow:inset 0 max(1px,var(--bevel)) 0 rgb(255 255 255 / calc(.16 + var(--response) * .4)),
+    inset 0 calc(-1px - var(--bevel)) 1px rgb(24 37 53 / .14),
+    0 calc(2px * var(--response)) calc(5px * var(--response)) var(--lens-shadow);
+}
+prism-specimen .demo-button:active:not(:disabled) { translate:0 calc(1px * var(--response)); }
+prism-specimen .demo-button::after {
+  content:''; position:absolute; inset:0; pointer-events:none; border-radius:inherit; opacity:0;
+  background:radial-gradient(ellipse at var(--press-x,50%) var(--press-y,50%),#fff8,transparent 75%);
+}
+prism-specimen .demo-button:active:not(:disabled)::after { opacity:calc(.12 + var(--response)*.85); }
+@media (prefers-reduced-motion:no-preference) {
+  [data-travel="true"] :is(.tab-lens,.tab-labels),.view-switch[data-travel="true"]::before,
+  .range-thumb,.photo-sample,.switch-line input::after { transition:transform var(--settle); }
+  prism-specimen .demo-button::after { transition:opacity var(--settle); }
+  prism-specimen .demo-button:active::after { transition:none; }
+}
+@media (prefers-reduced-motion:reduce) {
+  .lens-range:has(input:active) .range-thumb { transform:translate(-50%,-50%); }
+  .sheet-media:active .photo-sample { transform:scale(var(--lens-zoom)); }
+  .switch-line input:active::after { scale:1; }
+  prism-specimen .demo-button:active:not(:disabled) { translate:none; }
+}
+@media (prefers-reduced-transparency:reduce),(prefers-contrast:more),(forced-colors:active) {
+  .photo-filter,.range-optic { display:none; }
+  .photo-action,.lens-range:has(input:active) .range-thumb,.switch-line input:active::after { background:var(--paper); color:var(--spec-ink); text-shadow:none; }
+  .tab-lens,.view-switch::before,.photo-action,.range-thumb { border:1px solid currentColor; }
+}
+@media (forced-colors:active) {
+  .lens-range input[type=range],.switch-line input { opacity:1; appearance:auto; }
+  .lens-range input::-webkit-slider-thumb { appearance:auto; }
+  .range-path,.switch-line input::after,.tab-lens,.view-switch::before { display:none; }
+  .sheet-tabs button[aria-selected=true],.view-switch button[aria-pressed=true] { border:2px solid Highlight; }
+}
+@keyframes switch-on {
+  0%,100% { background-color:#f1f5fa; }
+  45% { background-color:rgb(241 245 250 / .28); scale:calc(1 + .32 * var(--response)) 1.04; }
+}
+@keyframes switch-off {
+  0%,100% { background-color:#f1f5fa; }
+  45% { background-color:rgb(241 245 250 / .28); scale:calc(1 + .32 * var(--response)) 1.04; }
+}
+@media (prefers-reduced-motion:no-preference) and (prefers-contrast:no-preference) and (prefers-reduced-transparency:no-preference) {
+  .switch-line input[data-switched]::after {
+    background:#f1f5fa linear-gradient(145deg,#fff9,transparent 48%);
+    animation:switch-off calc(320ms * var(--response)) ease-out;
+  }
+  .switch-line input[data-switched]:checked::after { animation-name:switch-on; }
+}
+
+/* The dialog rises above the page while the browser manages modality and focus. */
+@media (prefers-reduced-motion:no-preference) {
+  .spec-dialog[open] {
+    opacity:1; translate:0; scale:1;
+    transition:opacity calc(180ms * var(--response)) ease-out,
+      translate var(--settle), scale var(--settle);
+  }
+  @starting-style {
+    .spec-dialog[open] { opacity:.65; translate:0 calc(14px * var(--response)); scale:calc(1 - .075 * var(--response)); }
+  }
+}

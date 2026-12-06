@@ -1,0 +1,72 @@
+/* The workbench follows the OS until the user selects a mode. Each comparison
+   scene sets its own color scheme, so both modes can use the same tokens. */
+:root {
+  color-scheme: light dark;
+  --canvas: light-dark(#f6f7fa, #10141c);
+  --panel: light-dark(#fff, #19202a);
+  --text-main: light-dark(#1c2430, #ecf1fa);
+  --muted: light-dark(#616b79, #b6c1d1);
+  --line: light-dark(#dfe2e8, #374151);
+  --field-edge: light-dark(#cbd0d8, #5c6b7d);
+  --subtle: light-dark(#fafbfd, #161d27);
+  --raised: light-dark(#eef1f6, #2b3544);
+  --hover: light-dark(#eff3fa, #313e50);
+  --selected: light-dark(#eff5ff, #213752);
+  --selected-edge: light-dark(#a8c2f1, #638cc3);
+  --studio: light-dark(#3562cb, #a6c8ff);
+  --on-studio: light-dark(#fff, #10243e);
+  --focus: light-dark(#326cad, #b2d8ff);
+  --slider-track: light-dark(#e6e9ed, #455062);
+}
+
+[data-appearance="light"] { color-scheme: light; }
+[data-appearance="dark"] { color-scheme: dark; }
+
+.appearance-picker {
+  display: flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 12px;
+  color: var(--muted);
+}
+.appearance-picker select {
+  padding: 7px 6px;
+  font: inherit;
+  color: var(--text-main);
+  background: var(--panel);
+  border: 1px solid var(--field-edge);
+  border-radius: 7px;
+}
+.compare-pickers {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 7px;
+}
+.compare-pickers select { min-width: 0; }
+
+@media (max-width: 620px) {
+  .mast-inner {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    gap: 5px 10px;
+    height: auto;
+    padding-block: 10px 7px;
+  }
+  .appearance-picker { grid-column: 2; grid-row: 1; }
+  .mast-inner nav { grid-column: 1 / -1; grid-row: 2; margin: 0; }
+}
+
+/* Each pair gives an existing material its own after-dark counterpart.
+   The mixer's opacity, accent, blur, and radius still apply in both modes. */
+.scene {
+  --night-opacity: calc(.62 + var(--fog) * .36);
+  --material-top: light-dark(rgb(var(--day-top, 249 254 255) / var(--fog)), rgb(var(--night-top) / var(--night-opacity)));
+  --material-bottom: light-dark(rgb(var(--day-bottom, 220 238 250) / var(--fog)), rgb(var(--night-bottom) / var(--night-opacity)));
+  --spec-ink: light-dark(var(--day-ink, #132435), #f4f6fc);
+  --rim: light-dark(#ffffffd9, var(--night-rim));
+  --signal: light-dark(var(--accent), color-mix(in srgb, var(--accent) 54%, #fff));
+  --title-tint: light-dark(var(--accent), color-mix(in srgb, var(--accent) 65%, #10182a));
+  --play-fill: light-dark(var(--accent), color-mix(in srgb, var(--accent) 62%, #111d30));
+  background-color: light-dark(white, var(--night-sky));
+  background-blend-mode: multiply;
+}
