@@ -1,0 +1,182 @@
+# XPG Design System Studio — Theme Authoring Contract
+
+Every theme pack lives in its own folder under `src/themes/<pack>/` with two files:
+- `src/themes/<pack>/themes.js` — registers an array of theme descriptors via `window.XPG.registerThemePack('<pack>', themes)`
+- `src/themes/<pack>/themes.css` — theme tokens and component styling wrapped in `@layer theme { ... }`, strictly scoped under `[data-theme="<id>"]`
+
+---
+
+## 1. JavaScript Theme Descriptor (`themes.js`)
+
+```js
+window.XPG.registerThemePack('pack-id', [
+  {
+    id: 'pack-theme-slug',          // globally unique CSS-safe id (prefix with pack name, e.g. 'neon-...' or 'opus-...')
+    name: 'Theme Name',             // short evocative name
+    author: 'neon',                 // 'originals' | 'neon' | 'opus'
+    family: 'tri-blend',            // 'tri-blend' (XP + Aero + Glass) | 'aero-glass' (0% XP)
+    tagline: 'Concise 3-5 word summary',
+    description: '1-2 sentences describing the visual identity and material balance.',
+    rationale: {
+      thesis: 'How this design language synthesizes its source eras without feeling muddied or flat.',
+      fromXP: 'Specific structural/material traits drawn from Windows XP (or "None — 0% XP").',
+      fromAero: 'Specific optical/structural traits drawn from Windows 7 Aero.',
+      fromGlass: 'Specific refractive/adaptive traits drawn from Apple Liquid Glass.',
+      typography: 'Typeface stack, weight discipline, and tracking rationale.'
+    },
+    sources: { xp: 30, aero: 35, glass: 35 }, // numeric weights (xp MUST be 0 for 'aero-glass' family)
+    accent: '#2563eb',
+    swatches: ['#2563eb', '#0d9488', '#7c3aed', '#c2410c', '#be123c'], // 4-6 curated accents
+    tuning: {
+      lightAngle: 145,      // deg (90..220)
+      gloss: 55,            // % (0..100)
+      rim: 68,              // % (0..100)
+      shadow: 18,           // px (0..36)
+      shellOpacity: 64,     // % (15..100)
+      blur: 18,             // px (0..40)
+      surfaceOpacity: 96,   // % (65..100)
+      tint: 32,             // % (0..100)
+      bend: 10,             // px (0..20)
+      zoom: 14,             // % (0..40)
+      spring: 65,           // % (0..100)
+      windowRadius: 16,     // px (0..32)
+      controlRadius: 9,     // px (0..24)
+      frameWidth: 6,        // px (1..12)
+      controlHeight: 34,    // px (28..44)
+      spacing: 12           // px (6..20)
+    },
+    capabilities: {
+      captionStyle: 'aero',         // 'luna' | 'aero' | 'capsule' | 'minimal'
+      windowControls: true,         // show interactive min/max/close buttons in window caption
+      glassFooterStrip: false,      // Aero Photo-Viewer-style lower glass strip
+      placesSidebar: false,         // Explorer-style left places/task column in App Specimen
+      groupedFieldsets: false,      // XP-style legend-in-border fieldsets
+      iconStyle: 'dimensional'      // 'glossy' | 'dimensional' | 'monochrome'
+    }
+  }
+]);
+```
+
+---
+
+## 2. Live Material Lab Variables (Injected Automatically)
+
+The studio sets these CSS custom properties directly on every `.xpg-canvas[data-theme="<id>"]` container so every theme responds live to the Material Lab sliders:
+
+| Variable | Type / Range | Meaning |
+| --- | --- | --- |
+| `--t-accent` | hex color | Active accent swatch |
+| `--t-light-angle` | `90deg`–`220deg` | Shared directional light angle |
+| `--t-gloss` | `0`–`1` | Specular / crown highlight intensity |
+| `--t-rim` | `0`–`1` | Edge rim-light intensity |
+| `--t-shadow` | `0px`–`36px` | Elevation shadow blur depth |
+| `--t-shell-opacity` | `0.15`–`1` | Window frame / floating glass opacity |
+| `--t-blur` | `0px`–`40px` | Backdrop blur radius |
+| `--t-surface-opacity` | `0.65`–`1` | Inner content surface backing opacity |
+| `--t-tint` | `0%`–`100%` | Accent tint blend into shell/glass |
+| `--t-bend` | `0px`–`20px` | SVG displacement lens strength |
+| `--t-photo-filter` | `url(#...)` or `none` | Resolved SVG displacement filter |
+| `--t-zoom` | `1`–`1.4` | Lens magnification factor |
+| `--t-spring` | `0`–`1` | Press & spring transition intensity |
+| `--t-window-radius` | `0px`–`32px` | Outer window corner radius |
+| `--t-control-radius` | `0px`–`24px` | Button/input/pill corner radius |
+| `--t-frame-width` | `1px`–`12px` | Outer window frame padding |
+| `--t-control-height` | `28px`–`44px` | Minimum hit height of interactive controls |
+| `--t-spacing` | `6px`–`20px` | Core layout gap/rhythm |
+
+---
+
+## 3. Required Semantic & Material Tokens (`themes.css`)
+
+Every `.xpg-canvas` receives BOTH `data-theme="<id>"` AND `data-appearance="light"|"dark"` (with matching `color-scheme: light` or `dark`). Define BOTH light defaults on `[data-theme="<id>"]` and genuine, high-craft dark mode tokens on `[data-theme="<id>"][data-appearance="dark"]` (or via `light-dark()`):
+
+```css
+@layer theme {
+  [data-theme="pack-slug"] {
+    /* Desktop / backdrop behind glass (use rich layered CSS gradients or ../../../assets/*.jpg) */
+    --xpg-backdrop: ...;
+
+    /* Surface tiers */
+    --xpg-shell-bg: ...;          /* Window frame surface (use --t-shell-opacity, --t-tint, --t-accent) */
+    --xpg-surface: ...;           /* Main opaque/backed document surface */
+    --xpg-surface-raised: ...;    /* Elevated cards / panels */
+    --xpg-surface-sunken: ...;    /* Inputs, tracks, inset wells */
+    --xpg-chrome-strip: ...;      /* Toolbars / command strips / headers */
+    --xpg-glass-bg: ...;          /* Floating Liquid Glass bars, docks, pills */
+
+    /* Ink & semantic contrast (MUST meet WCAG AA >= 4.5:1 in BOTH light and dark modes!) */
+    --xpg-ink: ...;
+    --xpg-ink-muted: ...;
+    --xpg-ink-caption: ...;
+    --xpg-ink-on-accent: ...;
+
+    /* Borders, rims, elevation */
+    --xpg-border: ...;
+    --xpg-border-strong: ...;
+    --xpg-rim-light: ...;         /* Top/left specular edge */
+    --xpg-rim-shadow: ...;        /* Bottom/right grounded edge */
+    --xpg-focus-ring: ...;
+
+    /* Accent & interactive states */
+    --xpg-accent-fill: ...;       /* Primary CTA fill (guard contrast with --xpg-ink-on-accent!) */
+    --xpg-selection-bg: ...;
+    --xpg-selection-ink: ...;
+    --xpg-selection-border: ...;
+    --xpg-hover-bg: ...;
+    --xpg-hover-border: ...;
+    --xpg-hover-glow: ...;
+
+    /* Status tones */
+    --xpg-danger-bg: ...;
+    --xpg-danger-ink: ...;
+    --xpg-danger-border: ...;
+    --xpg-success-bg: ...;
+    --xpg-success-ink: ...;
+    --xpg-warning-bg: ...;
+    --xpg-warning-ink: ...;
+
+    /* Typography */
+    --xpg-font-ui: ...;
+    --xpg-font-display: ...;
+    --xpg-font-caption: ...;
+    --xpg-font-mono: ui-monospace, 'SFMono-Regular', Consolas, monospace;
+    --xpg-tracking-display: -0.015em;
+  }
+
+  [data-theme="pack-slug"][data-appearance="dark"] {
+    /* Genuine dark mode — dark surfaces, dark glass, adjusted rims & contrast! */
+  }
+}
+```
+
+---
+
+## 4. Component Class Hooks Available for Bespoke Styling
+
+Inside `@layer theme`, go beyond token values! Style the signature tactile details of your language using these stable selectors scoped under `[data-theme="<id>"]`:
+
+- **Window & Chrome:** `.xpg-window`, `.xpg-caption`, `.xpg-caption-title`, `.xpg-caption-icon`, `.xpg-caption-controls`, `.xpg-win-btn`, `.xpg-win-btn[data-win="close"]`, `.xpg-window-body`, `.xpg-footer-strip`
+- **Layout & Chrome:** `.xpg-toolbar`, `.xpg-sidebar`, `.xpg-task-group`, `.xpg-task-head`, `.xpg-fieldset`, `.xpg-card`, `.xpg-metric-card`, `.xpg-breadcrumbs`
+- **Buttons:** `.xpg-btn`, `.xpg-btn-primary`, `.xpg-btn-default` (distinct Enter/default command!), `.xpg-btn-ghost`, `.xpg-btn-danger`, `.xpg-btn-icon`, plus `.is-hover`, `.is-active`, `.is-focus` preview state classes
+- **Custom Micro-Controls (strongly encouraged!):**
+  - `.xpg-input`, `.xpg-select`
+  - `.xpg-checkbox` (custom `<input type="checkbox">` with `appearance: none` + `::after` checkmark)
+  - `.xpg-radio` (custom `<input type="radio">` with `appearance: none` + `::after` dot)
+  - `.xpg-switch` (pill toggle switch with tactile/glass thumb)
+  - `.xpg-slider-track`, `.xpg-slider-fill`, `.xpg-slider-thumb` (Liquid Glass lens slider)
+  - `.xpg-progress`, `.xpg-progress-fill` (e.g. XP segmented blocks, Aero glossy green shimmer, Liquid Glass pill)
+- **Tabs, Tables, Feedback & Optics:**
+  - `.xpg-tabs`, `.xpg-tab`, `.xpg-tab-lens` (sliding glass pill)
+  - `.xpg-table`, `.xpg-table tr.is-selected`
+  - `.xpg-badge`, `.xpg-badge[data-tone="ready"|"review"|"draft"]`
+  - `.xpg-alert`, `.xpg-dialog`, `.xpg-photo-lens`, `.xpg-photo-action`
+
+---
+
+## 5. Accessibility & Quality Non-Negotiables
+
+1. **Both Light AND Dark modes must be real, deliberate, and AA-compliant (≥ 4.5:1 contrast for body, captions, muted text, badges, and buttons).**
+2. **Respect `--t-*` live material variables** so the Material Lab sliders genuinely modulate gloss, blur, shell opacity, corner radii, rim light, and light angle.
+3. **Never put unbacked glass directly behind dense table rows or long form text**—reserve translucency/refraction for window perimeters, floating toolbars, docks, tab lenses, slider thumbs, and photo overlays.
+4. **Do NOT pollute global scope**—every rule in `themes.css` must be wrapped in `@layer theme { ... }` and scoped to `[data-theme="<id>"]`.
+5. **Reduced transparency & reduced motion** are handled globally in `@layer a11y` (`.sim-opaque`, `.sim-contrast`, `.sim-reduced-motion`, plus OS media queries), so avoid `!important` in `@layer theme`.

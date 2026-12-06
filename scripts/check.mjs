@@ -33,7 +33,10 @@ for (const match of indexHtml.matchAll(/(?:href|src)="([^"]+)"/g)) {
   await assertExists(path.resolve(root, ref), indexPath);
 }
 
-const cssFiles = (await walk(path.join(root, 'src/styles'))).filter(f => f.endsWith('.css'));
+const srcFiles = await walk(path.join(root, 'src'));
+const cssFiles = srcFiles.filter(f => f.endsWith('.css'));
+const jsFiles = srcFiles.filter(f => f.endsWith('.js'));
+
 for (const file of cssFiles) {
   const text = await fs.readFile(file, 'utf8');
   for (const match of text.matchAll(/url\((['"]?)([^)'"]+)\1\)/g)) {
@@ -43,7 +46,6 @@ for (const file of cssFiles) {
   }
 }
 
-const jsFiles = (await walk(path.join(root, 'src/scripts'))).filter(f => f.endsWith('.js'));
 for (const file of jsFiles) {
   try {
     execFileSync(process.execPath, ['--check', file], { stdio: 'pipe' });
