@@ -11,7 +11,6 @@
     view: ['matrix', 'app', 'split', 'compare', 'audit'].includes(params.get('view')) ? params.get('view') : 'matrix',
     mode: ['light', 'dark'].includes(params.get('mode')) ? params.get('mode') : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'),
     backdrop: 'theme',
-    authorFilter: 'all',
     familyFilter: 'all',
     inspectorTab: 'lab',
     exportFormat: 'css',
@@ -47,7 +46,6 @@
 
   function filteredThemes() {
     return window.XPG.themes.filter(t => {
-      if (state.authorFilter !== 'all' && t.author !== state.authorFilter) return false;
       if (state.familyFilter !== 'all' && t.family !== state.familyFilter) return false;
       return true;
     });
@@ -73,9 +71,6 @@
     const active = getActiveTheme();
     $('theme-count').textContent = `${list.length} / ${window.XPG.themes.length}`;
 
-    document.querySelectorAll('[data-author-filter]').forEach(b => {
-      b.setAttribute('aria-pressed', String(b.dataset.authorFilter === state.authorFilter));
-    });
     document.querySelectorAll('[data-family-filter]').forEach(b => {
       b.setAttribute('aria-pressed', String(b.dataset.familyFilter === state.familyFilter));
     });
@@ -85,15 +80,14 @@
       const xpPct = Math.round((t.sources.xp / total) * 100);
       const aeroPct = Math.round((t.sources.aero / total) * 100);
       const glassPct = Math.max(0, 100 - xpPct - aeroPct);
-      const authorLabel = t.author === 'originals' ? 'Curated' : t.author === 'neon' ? 'Neon' : 'Opus';
+      const swatchBg = (t.preview && t.preview[state.mode]) || `linear-gradient(135deg, ${t.accent}, #1e293b)`;
       return `<button type="button" class="theme-item" data-pick-theme="${t.id}" aria-pressed="${active?.id === t.id}">
-        <div class="theme-mini-preview xpg-canvas" data-theme="${t.id}" data-appearance="${state.mode}" style="padding:5px 8px;min-height:0;border-radius:6px;--t-accent:${t.accent}">
+        <div class="theme-mini-preview" style="background:${swatchBg}">
           <span class="theme-mini-pill"><span class="theme-mini-dot" style="background:${t.accent}"></span>${window.XPG.esc(t.name)}</span>
           ${t.sources.xp === 0 ? '<span class="zero-xp-pill">0% XP</span>' : ''}
         </div>
         <div class="theme-item-head">
           <span class="theme-item-name">${window.XPG.esc(t.name)}</span>
-          <span class="author-tag" data-author="${t.author}">${authorLabel}</span>
         </div>
         <div class="theme-item-tagline">${window.XPG.esc(t.tagline)}</div>
         <div class="ratio-bar" aria-hidden="true">
@@ -154,7 +148,7 @@
     } else if (state.view === 'compare') {
       const rightTheme = getCompareTheme();
       const rightDraft = getDraft(rightTheme.id);
-      const opts = window.XPG.themes.map(t => `<option value="${t.id}">${window.XPG.esc(t.name)} (${t.author})</option>`).join('');
+      const opts = window.XPG.themes.map(t => `<option value="${t.id}">${window.XPG.esc(t.name)} (${t.sources.xp === 0 ? 'Aero+Glass' : 'Tri-Blend'})</option>`).join('');
       html = `<div class="split-grid">
         <div class="pane-wrap">
           <div class="pane-header">
@@ -280,12 +274,17 @@
     }
   }
 
+  let rafPending = 0;
   function applyLiveTuningToCanvases() {
-    const theme = getActiveTheme();
-    const draft = getDraft(theme.id);
-    const style = window.XPG.buildInlineStyle(theme, draft.tuning, draft.accent);
-    document.querySelectorAll(`.stage-scroll .xpg-canvas[data-theme="${theme.id}"]`).forEach(el => {
-      el.setAttribute('style', style);
+    if (rafPending) return;
+    rafPending = requestAnimationFrame(() => {
+      rafPending = 0;
+      const theme = getActiveTheme();
+      const draft = getDraft(theme.id);
+      const style = window.XPG.buildInlineStyle(theme, draft.tuning, draft.accent);
+      document.querySelectorAll(`.stage-scroll .xpg-canvas[data-theme="${theme.id}"]`).forEach(el => {
+        el.setAttribute('style', style);
+      });
     });
   }
 
@@ -332,8 +331,6 @@
 
     // Left library filters & theme picker
     document.querySelector('.rail-left').onclick = e => {
-      const af = e.target.closest('[data-author-filter]');
-      if (af) { state.authorFilter = af.dataset.authorFilter; renderLibrary(); return; }
       const ff = e.target.closest('[data-family-filter]');
       if (ff) { state.familyFilter = ff.dataset.familyFilter; renderLibrary(); return; }
       const pick = e.target.closest('[data-pick-theme]');

@@ -48,8 +48,8 @@
     if (bezelDataUrl !== null) return bezelDataUrl;
     try {
       const canvas = document.createElement('canvas');
-      canvas.width = 192;
-      canvas.height = 64;
+      canvas.width = 96;
+      canvas.height = 32;
       const ctx = canvas.getContext('2d');
       if (!ctx) return (bezelDataUrl = '');
       const img = ctx.createImageData(canvas.width, canvas.height);

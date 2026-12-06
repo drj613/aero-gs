@@ -12,10 +12,8 @@
   <link rel="stylesheet" href="src/styles/workbench.css">
   <link rel="stylesheet" href="src/styles/components.css">
 
-  <!-- Theme Packs -->
-  <link rel="stylesheet" href="src/themes/originals/themes.css">
-  <link rel="stylesheet" href="src/themes/neon/themes.css">
-  <link rel="stylesheet" href="src/themes/opus/themes.css">
+  <!-- Unified Theme Pack -->
+  <link rel="stylesheet" href="src/themes/themes.css">
 </head>
 <body>
   <header class="studio-header">
@@ -47,16 +45,10 @@
           <span class="rail-title">Themes</span>
           <span class="studio-badge" id="theme-count">0</span>
         </div>
-        <div class="filter-row" role="group" aria-label="Filter by author">
-          <button type="button" class="chip-btn" data-author-filter="all" aria-pressed="true">All</button>
-          <button type="button" class="chip-btn" data-author-filter="originals" aria-pressed="false">Curated</button>
-          <button type="button" class="chip-btn" data-author-filter="neon" aria-pressed="false">Fresh Neon</button>
-          <button type="button" class="chip-btn" data-author-filter="opus" aria-pressed="false">Fresh Opus</button>
-        </div>
         <div class="filter-row" role="group" aria-label="Filter by blend family">
-          <button type="button" class="chip-btn" data-family-filter="all" aria-pressed="true">All Blends</button>
-          <button type="button" class="chip-btn" data-family-filter="tri-blend" aria-pressed="false">XP + Aero + Glass</button>
+          <button type="button" class="chip-btn" data-family-filter="all" aria-pressed="true">All</button>
           <button type="button" class="chip-btn" data-family-filter="aero-glass" aria-pressed="false">Aero + Glass (0% XP)</button>
+          <button type="button" class="chip-btn" data-family-filter="tri-blend" aria-pressed="false">XP + Aero + Glass</button>
         </div>
       </div>
       <div class="rail-scroll" id="theme-list"></div>
@@ -111,10 +103,8 @@
   <script src="src/studio/exporters.js"></script>
   <script src="src/studio/specimens.js"></script>
 
-  <!-- Theme Packs -->
-  <script src="src/themes/originals/themes.js"></script>
-  <script src="src/themes/neon/themes.js"></script>
-  <script src="src/themes/opus/themes.js"></script>
+  <!-- Unified Theme Pack -->
+  <script src="src/themes/themes.js"></script>
 
   <!-- Studio App Boot -->
   <script src="src/studio/app.js"></script>

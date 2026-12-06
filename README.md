@@ -20,11 +20,10 @@ A zero-build design system iteration workbench and multi-theme playground explor
 - **Stress-Test Backdrops & A11y Simulations:** Test glass legibility over Bliss Sky, Aero Aurora, Obsidian Mesh, photos, or neutral grids, and toggle Reduced Transparency, High Contrast, and Reduced Motion live.
 - **Real Token Export:** Copy or download `:root` CSS Custom Properties or W3C Design Tokens JSON (`.tokens.json`), plus save snapshots locally.
 
-## Theme Packs (14 Themes)
+## Curated Themes (6 Themes)
 
-- **Curated Originals (`src/themes/originals/`):** `Iris`, `Ledger`, `Hillside` (upgraded with a full midnight-cobalt dark mode), `Relay`.
-- **Fresh Neon (`src/themes/neon/`):** 3 XP+Aero+Glass tri-blends + 2 zero-XP Aero+Glass blends.
-- **Fresh Opus (`src/themes/opus/`):** 3 XP+Aero+Glass tri-blends + 2 zero-XP Aero+Glass blends.
+- **Aero + Glass (0% XP):** `Iris`, `Ledger`, `Glacier Prism`, `Glacier Hall`
+- **XP + Aero + Glass:** `Hillside` (with full midnight-cobalt dark mode), `Relay`
 
 ## Project structure
 
@@ -48,7 +47,6 @@ A zero-build design system iteration workbench and multi-theme playground explor
     │   ├── specimens.js        # 5 workspace view renderers
     │   └── app.js              # Studio state, filters, Material Lab & keyboard shortcuts
     └── themes/
-        ├── originals/          # Curated favorites (Iris, Ledger, Hillside, Relay)
-        ├── neon/               # 5 fresh themes by Gemini 4 Neon
-        └── opus/               # 5 fresh themes by Claude Opus 5.5
+        ├── themes.js           # Unified 6-theme descriptors
+        └── themes.css          # Scoped @layer theme styles (light + dark, zero nested blurs)
 ```
