@@ -122,15 +122,15 @@
           ? raw.swatches
           : [raw.accent || '#2563eb', '#0f766e', '#6d28d9', '#b45309', '#be123c'],
         tuning: { ...DEFAULT_TUNING, ...(raw.tuning || {}) },
-        capabilities: {
-          captionStyle: 'aero',
-          windowControls: true,
-          glassFooterStrip: false,
-          placesSidebar: false,
-          groupedFieldsets: false,
-          iconStyle: 'dimensional',
-          ...(raw.capabilities || {})
-        },
+        capabilities: (() => {
+          const raw0 = raw.capabilities || {};
+          return {
+            headerStyle: raw0.headerStyle || raw0.captionStyle || 'aero', // 'aero' | 'luna' | 'capsule' | 'minimal'
+            glassBottomBar: raw0.glassBottomBar ?? raw0.glassFooterStrip ?? false,
+            groupedFieldsets: raw0.groupedFieldsets ?? false,
+            iconStyle: raw0.iconStyle || 'dimensional'
+          };
+        })(),
         rationale: {
           thesis: raw.description || '',
           fromXP: raw.sources?.xp === 0 ? 'None — 0% XP' : '',

@@ -46,10 +46,8 @@ window.XPG.registerThemePack('pack-id', [
       spacing: 12           // px (6..20)
     },
     capabilities: {
-      captionStyle: 'aero',         // 'luna' | 'aero' | 'capsule' | 'minimal'
-      windowControls: true,         // show interactive min/max/close buttons in window caption
-      glassFooterStrip: false,      // Aero Photo-Viewer-style lower glass strip
-      placesSidebar: false,         // Explorer-style left places/task column in App Specimen
+      headerStyle: 'aero',          // 'luna' | 'aero' | 'capsule' | 'minimal'
+      glassBottomBar: false,        // Aero Photo-Viewer-style lower glass bar
       groupedFieldsets: false,      // XP-style legend-in-border fieldsets
       iconStyle: 'dimensional'      // 'glossy' | 'dimensional' | 'monochrome'
     }
@@ -155,7 +153,7 @@ Every `.xpg-canvas` receives BOTH `data-theme="<id>"` AND `data-appearance="ligh
 
 Inside `@layer theme`, go beyond token values! Style the signature tactile details of your language using these stable selectors scoped under `[data-theme="<id>"]`:
 
-- **Window & Chrome:** `.xpg-window`, `.xpg-caption`, `.xpg-caption-title`, `.xpg-caption-icon`, `.xpg-caption-controls`, `.xpg-win-btn`, `.xpg-win-btn[data-win="close"]`, `.xpg-window-body`, `.xpg-footer-strip`
+- **Web App Shell & Chrome:** `.xpg-app`, `.xpg-appbar`, `.xpg-appbar-brand`, `.xpg-appbar-title`, `.xpg-appbar-logo`, `.xpg-appbar-actions`, `.xpg-appbar-btn`, `.xpg-sidenav`, `.xpg-app-main`, `.xpg-bottombar` (`.is-glass`)
 - **Layout & Chrome:** `.xpg-toolbar`, `.xpg-sidebar`, `.xpg-task-group`, `.xpg-task-head`, `.xpg-fieldset`, `.xpg-card`, `.xpg-metric-card`, `.xpg-breadcrumbs`
 - **Buttons:** `.xpg-btn`, `.xpg-btn-primary`, `.xpg-btn-default` (distinct Enter/default command!), `.xpg-btn-ghost`, `.xpg-btn-danger`, `.xpg-btn-icon`, plus `.is-hover`, `.is-active`, `.is-focus` preview state classes
 - **Custom Micro-Controls (strongly encouraged!):**
@@ -170,6 +168,9 @@ Inside `@layer theme`, go beyond token values! Style the signature tactile detai
   - `.xpg-table`, `.xpg-table tr.is-selected`
   - `.xpg-badge`, `.xpg-badge[data-tone="ready"|"review"|"draft"]`
   - `.xpg-alert`, `.xpg-dialog`, `.xpg-photo-lens`, `.xpg-photo-action`
+- **Page Previews (`src/styles/pages.css` & `src/styles/pages-more.css`):** every page is built from the hooks above, so token work carries over automatically. For page-level signature details, these hooks and custom properties are also available under `[data-theme="<id>"]`:
+  - `.pg-root` custom properties: `--pg-headline-font`, `--pg-headline-weight`, `--pg-headline-tracking`, `--pg-pane`, and `--pg-c1`…`--pg-c5` (chart/accent palette derived from the accent + `swatches`)
+  - App surfaces: `.pg-pane`, `.pg-actionbar`, `.pg-mail-item.is-selected`, `.pg-tile.is-selected`, `.pg-cta`, `.pg-plan.is-featured`
 
 ---
 

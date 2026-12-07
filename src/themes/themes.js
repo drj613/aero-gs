@@ -27,10 +27,8 @@ window.XPG.registerThemePack('core', [
       windowRadius: 17, controlRadius: 10, frameWidth: 4, controlHeight: 36, spacing: 14
     },
     capabilities: {
-      captionStyle: 'aero',
-      windowControls: true,
-      glassFooterStrip: false,
-      placesSidebar: false,
+      headerStyle: 'aero',
+      glassBottomBar: false,
       groupedFieldsets: false,
       iconStyle: 'glossy'
     }
@@ -63,10 +61,8 @@ window.XPG.registerThemePack('core', [
       windowRadius: 10, controlRadius: 5, frameWidth: 7, controlHeight: 32, spacing: 10
     },
     capabilities: {
-      captionStyle: 'aero',
-      windowControls: true,
-      glassFooterStrip: true,
-      placesSidebar: true,
+      headerStyle: 'aero',
+      glassBottomBar: true,
       groupedFieldsets: false,
       iconStyle: 'glossy'
     }
@@ -99,10 +95,8 @@ window.XPG.registerThemePack('core', [
       windowRadius: 14, controlRadius: 9, frameWidth: 8, controlHeight: 34, spacing: 12
     },
     capabilities: {
-      captionStyle: 'aero',
-      windowControls: true,
-      glassFooterStrip: true,
-      placesSidebar: true,
+      headerStyle: 'aero',
+      glassBottomBar: true,
       groupedFieldsets: false,
       iconStyle: 'dimensional'
     }
@@ -135,10 +129,8 @@ window.XPG.registerThemePack('core', [
       windowRadius: 14, controlRadius: 6, frameWidth: 9, controlHeight: 32, spacing: 12
     },
     capabilities: {
-      captionStyle: 'aero',
-      windowControls: true,
-      glassFooterStrip: true,
-      placesSidebar: true,
+      headerStyle: 'aero',
+      glassBottomBar: true,
       groupedFieldsets: false,
       iconStyle: 'glossy'
     }
@@ -171,10 +163,8 @@ window.XPG.registerThemePack('core', [
       windowRadius: 10, controlRadius: 4, frameWidth: 4, controlHeight: 32, spacing: 10
     },
     capabilities: {
-      captionStyle: 'luna',
-      windowControls: true,
-      glassFooterStrip: false,
-      placesSidebar: true,
+      headerStyle: 'luna',
+      glassBottomBar: false,
       groupedFieldsets: true,
       iconStyle: 'glossy'
     }
@@ -207,10 +197,8 @@ window.XPG.registerThemePack('core', [
       windowRadius: 11, controlRadius: 5, frameWidth: 4, controlHeight: 32, spacing: 9
     },
     capabilities: {
-      captionStyle: 'aero',
-      windowControls: true,
-      glassFooterStrip: false,
-      placesSidebar: false,
+      headerStyle: 'aero',
+      glassBottomBar: false,
       groupedFieldsets: true,
       iconStyle: 'dimensional'
     }

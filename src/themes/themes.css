@@ -66,7 +66,7 @@
     --xpg-hover-border: #c4b5fd;
   }
 
-  [data-theme="iris"] .xpg-caption {
+  [data-theme="iris"] .xpg-appbar {
     background: linear-gradient(175deg, rgb(255 255 255 / calc(var(--t-gloss) * 0.62)), transparent 50%, color-mix(in srgb, var(--t-accent) 14%, transparent) 51%, transparent);
     border-bottom: 1px solid var(--xpg-border);
   }
@@ -145,11 +145,11 @@
     --xpg-hover-border: #7cb6ee;
   }
 
-  [data-theme="ledger"] .xpg-caption {
+  [data-theme="ledger"] .xpg-appbar {
     text-shadow: 0 0 6px rgb(255 255 255 / 0.92), 0 0 12px rgb(255 255 255 / 0.85);
   }
 
-  [data-theme="ledger"][data-appearance="dark"] .xpg-caption {
+  [data-theme="ledger"][data-appearance="dark"] .xpg-appbar {
     text-shadow: 0 1px 4px rgb(0 0 0 / 0.85), 0 0 10px rgb(120 186 255 / 0.45);
   }
 
@@ -282,51 +282,41 @@
     --gp-row-alt: #101b29;
   }
 
-  [data-theme="glacier-prism"] .xpg-window {
+  [data-theme="glacier-prism"] .xpg-app {
     background: var(--gp-streaks), var(--xpg-shell-bg);
-    border-color: rgb(12 52 96 / 0.48);
     box-shadow:
       inset 0 0 0 1px var(--xpg-rim-light),
-      inset 0 2px 12px rgb(255 255 255 / calc(var(--t-gloss) * 0.28)),
-      0 calc(var(--t-shadow) * 0.55) calc(var(--t-shadow) * 1.4) rgb(4 20 44 / 0.32);
+      inset 0 2px 12px rgb(255 255 255 / calc(var(--t-gloss) * 0.28));
   }
 
-  [data-theme="glacier-prism"][data-appearance="dark"] .xpg-window {
-    border-color: rgb(146 214 255 / 0.34);
-  }
-
-  [data-theme="glacier-prism"] .xpg-window-body {
+  [data-theme="glacier-prism"] .xpg-app-main {
     border-color: rgb(20 66 116 / 0.34);
     box-shadow: 0 0 0 1px rgb(255 255 255 / calc(var(--t-rim) * 0.54));
   }
 
-  [data-theme="glacier-prism"][data-appearance="dark"] .xpg-window-body {
+  [data-theme="glacier-prism"][data-appearance="dark"] .xpg-app-main {
     border-color: rgb(104 182 240 / 0.28);
     box-shadow: 0 0 0 1px rgb(0 0 0 / 0.55);
   }
 
-  [data-theme="glacier-prism"] .xpg-caption-title {
+  [data-theme="glacier-prism"] .xpg-appbar-title {
     text-shadow: 0 0 10px rgb(255 255 255 / 0.94), 0 0 5px rgb(222 246 255 / 0.9);
   }
 
-  [data-theme="glacier-prism"][data-appearance="dark"] .xpg-caption-title {
+  [data-theme="glacier-prism"][data-appearance="dark"] .xpg-appbar-title {
     text-shadow: 0 1px 4px rgb(0 8 22 / 0.9), 0 0 12px color-mix(in srgb, var(--t-accent) 55%, #48c6ff);
   }
 
-  [data-theme="glacier-prism"] .xpg-win-btn {
-    background: var(--gp-horizon), rgb(255 255 255 / 0.36);
+  [data-theme="glacier-prism"] .xpg-appbar-btn {
+    background: var(--gp-horizon), rgb(255 255 255 / 0.42);
   }
 
-  [data-theme="glacier-prism"][data-appearance="dark"] .xpg-win-btn {
+  [data-theme="glacier-prism"][data-appearance="dark"] .xpg-appbar-btn {
     background: var(--gp-horizon), rgb(18 46 76 / 0.62);
+    color: var(--xpg-ink-caption);
   }
 
-  [data-theme="glacier-prism"] .xpg-win-btn[data-win="close"] {
-    background: linear-gradient(180deg, rgb(255 190 198 / 0.68) 0%, rgb(206 42 78 / 0.9) 49%, rgb(160 18 50 / 0.95) 50%, rgb(202 38 74 / 0.94) 100%);
-    color: #ffffff;
-  }
-
-  [data-theme="glacier-prism"] .xpg-footer-strip {
+  [data-theme="glacier-prism"] .xpg-bottombar.is-glass {
     background: var(--gp-streaks), var(--xpg-glass-bg);
   }
 
@@ -463,8 +453,7 @@
     --gh-row-band: #0f1925;
   }
 
-  [data-theme="glacier-hall"] .xpg-window {
-    border-color: rgb(8 28 56 / 0.55);
+  [data-theme="glacier-hall"] .xpg-app {
     background:
       linear-gradient(
         calc(var(--t-light-angle) - 55deg),
@@ -472,11 +461,11 @@
         transparent 49%, var(--gh-streak) 49.4% 50.6%, transparent 51%,
         transparent 70%, rgb(255 255 255 / calc(var(--t-gloss) * 0.12)) 70.5% 74%, transparent 74.5%
       ),
-      linear-gradient(180deg, rgb(255 255 255 / calc(var(--t-gloss) * 0.42)), transparent 42px),
+      linear-gradient(180deg, rgb(255 255 255 / calc(var(--t-gloss) * 0.42)), transparent 48px),
       var(--xpg-shell-bg);
   }
 
-  [data-theme="glacier-hall"] .xpg-caption-title {
+  [data-theme="glacier-hall"] .xpg-appbar-title {
     font-weight: 400;
     padding: 1px 10px;
     border-radius: 999px;
@@ -485,51 +474,45 @@
     text-shadow: 0 0 6px var(--gh-plate-glow);
   }
 
-  /* Fused continuous Liquid Glass caption control pill */
-  [data-theme="glacier-hall"] .xpg-caption-controls {
+  /* Fused continuous Liquid Glass action pill in the app header */
+  [data-theme="glacier-hall"] .xpg-appbar-actions {
     gap: 0;
     border-radius: 999px;
     overflow: hidden;
-    border: 1px solid rgb(8 28 56 / 0.5);
+    border: 1px solid rgb(8 28 56 / 0.42);
     background:
       linear-gradient(180deg, rgb(255 255 255 / calc(var(--t-gloss) * 0.55)) 0 49%, rgb(255 255 255 / calc(var(--t-gloss) * 0.12)) 50%, transparent),
       color-mix(in srgb, var(--gh-ice) 58%, transparent);
     box-shadow: inset 0 0 0 1px rgb(255 255 255 / calc(var(--t-rim) * 0.5));
   }
 
-  [data-theme="glacier-hall"] .xpg-win-btn {
-    width: 30px;
-    height: 22px;
+  [data-theme="glacier-hall"] .xpg-appbar-btn {
+    width: 34px;
+    height: 28px;
     border: 0;
     border-radius: 0;
     border-inline-start: 1px solid rgb(255 255 255 / 0.28);
     background: transparent;
+    color: var(--xpg-ink-caption);
     box-shadow: none;
   }
 
-  [data-theme="glacier-hall"] .xpg-win-btn:first-child {
+  [data-theme="glacier-hall"] .xpg-appbar-btn:first-child {
     border-inline-start: 0;
   }
 
-  [data-theme="glacier-hall"] .xpg-win-btn:hover {
+  [data-theme="glacier-hall"] .xpg-appbar-btn:hover {
     background: radial-gradient(90% 130% at 50% 100%, rgb(140 225 255 / 0.85), rgb(60 160 230 / 0.35) 70%);
   }
 
-  [data-theme="glacier-hall"] .xpg-win-btn[data-win="close"] {
-    width: 38px;
-    background:
-      linear-gradient(180deg, rgb(255 255 255 / calc(var(--t-gloss) * 0.42)) 0 49%, transparent 50%),
-      linear-gradient(180deg, #e0704f, #c13a1c);
-  }
-
-  /* Aero dark-then-white double inner edge */
-  [data-theme="glacier-hall"] .xpg-window-body {
-    border-radius: 3px;
-    border-color: rgb(8 28 56 / 0.5);
+  /* Aero dark-then-white double inner edge on the content sheet */
+  [data-theme="glacier-hall"] .xpg-app-main {
+    border-radius: 4px;
+    border-color: rgb(8 28 56 / 0.48);
     box-shadow: 0 0 0 1px rgb(255 255 255 / calc(var(--t-rim) * 0.6));
   }
 
-  [data-theme="glacier-hall"][data-appearance="dark"] .xpg-window-body {
+  [data-theme="glacier-hall"][data-appearance="dark"] .xpg-app-main {
     border-color: rgb(0 0 0 / 0.6);
     box-shadow: 0 0 0 1px rgb(150 215 255 / calc(var(--t-rim) * 0.16));
   }
@@ -555,7 +538,7 @@
     background: var(--gh-row-band);
   }
 
-  [data-theme="glacier-hall"] .xpg-footer-strip {
+  [data-theme="glacier-hall"] .xpg-bottombar.is-glass {
     background: linear-gradient(180deg, rgb(255 255 255 / calc(var(--t-gloss) * 0.22)), transparent 60%), var(--xpg-glass-bg);
     text-shadow: 0 0 6px var(--gh-plate-glow);
   }
@@ -623,31 +606,35 @@
     --xpg-hover-glow: inset 0 0 0 2px rgb(240 185 86 / 0.45);
   }
 
-  [data-theme="hillside"] .xpg-window {
-    border-radius: max(8px, var(--t-window-radius)) max(8px, var(--t-window-radius)) 3px 3px;
-  }
-
-  [data-theme="hillside"] .xpg-caption {
+  [data-theme="hillside"] .xpg-appbar {
     background:
       linear-gradient(180deg, #accfff 0%, #5899fb 9%, transparent 26%, rgb(0 45 128 / 0.42) 84%, #13418e 100%),
       var(--xpg-shell-bg);
     text-shadow: 0 1px 2px #0f2546;
   }
 
-  [data-theme="hillside"][data-appearance="dark"] .xpg-caption {
+  [data-theme="hillside"][data-appearance="dark"] .xpg-appbar {
     background:
       linear-gradient(180deg, #5d8fd9 0%, #2b589c 12%, transparent 32%, rgb(4 16 40 / 0.55) 85%, #0c1f40 100%),
       var(--xpg-shell-bg);
   }
 
-  [data-theme="hillside"] .xpg-win-btn {
+  [data-theme="hillside"] .xpg-appbar-btn {
     background: linear-gradient(135deg, #7db4f5, #2561ad 70%);
     border: 1px solid #e4f3ff;
     color: #ffffff;
   }
 
-  [data-theme="hillside"] .xpg-win-btn[data-win="close"] {
-    background: linear-gradient(135deg, #f0a88e, #cf462c 64%, #ab2d19);
+  [data-theme="hillside"] .xpg-sidenav .xpg-nav-item:hover {
+    color: #182334;
+  }
+
+  [data-theme="hillside"][data-appearance="dark"] .xpg-sidenav .xpg-nav-item:hover {
+    color: #ecf2fc;
+  }
+
+  [data-theme="hillside"] .xpg-sidenav .pg-count.is-quiet {
+    color: rgb(255 255 255 / 0.85);
   }
 
   [data-theme="hillside"] .xpg-task-head {

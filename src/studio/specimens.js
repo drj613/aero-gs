@@ -37,38 +37,20 @@
     checked: { a: true, b: false },
     radio: 'standard',
     search: '',
-    collapsed: false,
     navPlace: 'Library'
   };
 
-  function captionMarkup(theme, title, subtitle) {
-    const caps = theme.capabilities;
-    const controls = caps.windowControls
-      ? `<span class="xpg-caption-controls">
-          <button type="button" class="xpg-win-btn" data-win="collapse" aria-label="Minimize window">${icon('min')}</button>
-          <button type="button" class="xpg-win-btn" data-win="max" aria-label="Maximize window">${icon('max')}</button>
-          <button type="button" class="xpg-win-btn" data-win="close" aria-label="Close window">${icon('close')}</button>
-        </span>`
-      : '';
-    return `<header class="xpg-caption">
-      <span class="xpg-caption-icon xpg-icon-chip">${icon('layers')}</span>
-      <span class="xpg-caption-title">${window.XPG.esc(title)}</span>
-      <span class="xpg-caption-meta">${window.XPG.esc(subtitle)}</span>
-      ${controls}
-    </header>`;
-  }
-
-  function footerStripMarkup(theme) {
-    if (!theme.capabilities.glassFooterStrip) return '';
-    return `<footer class="xpg-footer-strip">
-      <span>4 items · 1 selected</span>
-      <span style="display:inline-flex;gap:6px;align-items:center">
+  function bottomBarMarkup(theme) {
+    if (!theme.capabilities.glassBottomBar) return '';
+    return window.XPG.shell.bottombar(theme, {
+      left: '4 items · 1 selected',
+      center: `<span style="display:inline-flex;gap:6px;align-items:center">
         <button type="button" class="xpg-btn xpg-btn-orb" aria-label="Previous item">${icon('prev')}</button>
         <button type="button" class="xpg-btn xpg-btn-orb xpg-btn-primary" aria-label="Play preview">${icon('play')}</button>
         <button type="button" class="xpg-btn xpg-btn-orb" aria-label="Next item">${icon('next')}</button>
-      </span>
-      <span>100%</span>
-    </footer>`;
+      </span>`,
+      right: '100%'
+    });
   }
 
   function renderMatrixBody(theme) {
@@ -188,9 +170,9 @@
               </div>
             </div>
             <div style="display:flex;flex-wrap:wrap;gap:6px;align-items:center">
-              <span class="xpg-badge" data-tone="ready"><i></i>Ready</span>
-              <span class="xpg-badge" data-tone="review"><i></i>In review</span>
-              <span class="xpg-badge" data-tone="draft"><i></i>Draft</span>
+              <span class="xpg-badge" data-tone="ready">Ready</span>
+              <span class="xpg-badge" data-tone="review">In review</span>
+              <span class="xpg-badge" data-tone="draft">Draft</span>
               <button type="button" class="xpg-btn" style="margin-left:auto" data-open-dialog>Open modal</button>
             </div>
           </div>
@@ -232,7 +214,7 @@
                   <tr data-demo-row="${item.id}" class="${demoState.selectedRow === item.id ? 'is-selected' : ''}">
                     <td><strong>${window.XPG.esc(item.name)}</strong></td>
                     <td>${window.XPG.esc(item.medium)}</td>
-                    <td><span class="xpg-badge" data-tone="${item.tone}"><i></i>${item.status}</span></td>
+                    <td><span class="xpg-badge" data-tone="${item.tone}">${item.status}</span></td>
                   </tr>
                 `).join('')}
               </tbody>
@@ -292,7 +274,7 @@
             </div>
             <div class="xpg-card" style="justify-content:space-between">
               <div style="display:grid;gap:4px">
-                <span class="xpg-badge" data-tone="${selected.tone}" style="width:fit-content"><i></i>${selected.status}</span>
+                <span class="xpg-badge" data-tone="${selected.tone}" style="width:fit-content">${selected.status}</span>
                 <h3>${window.XPG.esc(selected.name)}</h3>
                 <p style="font-size:12.5px;color:var(--xpg-ink-muted)">${window.XPG.esc(selected.medium)} collection · ${selected.size}</p>
               </div>
@@ -311,7 +293,7 @@
                     <td><strong>${window.XPG.esc(item.name)}</strong></td>
                     <td>${window.XPG.esc(item.medium)}</td>
                     <td style="font-family:var(--xpg-font-mono)">${item.size}</td>
-                    <td><span class="xpg-badge" data-tone="${item.tone}"><i></i>${item.status}</span></td>
+                    <td><span class="xpg-badge" data-tone="${item.tone}">${item.status}</span></td>
                   </tr>
                 `).join('')}
               </tbody>
@@ -327,28 +309,37 @@
     const body = view === 'app' ? renderAppBody(theme) : renderMatrixBody(theme);
     const subtitle = view === 'app' ? 'Asset Studio' : 'Component Matrix';
     const bdAttr = backdrop && backdrop !== 'theme' ? ` data-backdrop="${window.XPG.esc(backdrop)}"` : '';
+    const shellHtml = window.XPG.shell.app(theme, {
+      appbar: window.XPG.shell.appbar(theme, {
+        title: theme.name,
+        meta: subtitle,
+        logo: 'layers',
+        home: '',
+        search: '',
+        actions: ['info', 'bell'],
+        user: ''
+      }),
+      main: body,
+      mainClass: 'is-padded',
+      bottombar: bottomBarMarkup(theme)
+    });
     return `
       <div class="xpg-canvas" data-theme="${window.XPG.esc(theme.id)}" data-appearance="${mode}" data-icon-style="${theme.capabilities.iconStyle}"${bdAttr} style="${style}">
-        <article class="xpg-window" data-caption-style="${theme.capabilities.captionStyle}" data-collapsed="${demoState.collapsed}">
-          ${captionMarkup(theme, theme.name, subtitle)}
-          <div class="xpg-window-body">${body}</div>
-          ${footerStripMarkup(theme)}
-        </article>
+        ${shellHtml}
       </div>
     `;
   }
 
   function hydrateCanvas(rootEl, rerenderFn) {
     rootEl.querySelectorAll('[data-indeterminate="true"]').forEach(cb => { cb.indeterminate = true; });
+    // Listeners are delegated on the persistent stage element, so bind them only once
+    // (re-binding on every render stacked duplicate handlers and caused exponential re-renders).
+    rootEl._xpgRerender = rerenderFn;
+    if (rootEl._xpgHydrated) return;
+    rootEl._xpgHydrated = true;
+    const rerender = () => rootEl._xpgRerender();
+    rerenderFn = rerender;
     rootEl.addEventListener('click', event => {
-      const winBtn = event.target.closest('[data-win]');
-      if (winBtn) {
-        if (winBtn.dataset.win === 'collapse') {
-          demoState.collapsed = !demoState.collapsed;
-          rerenderFn();
-        }
-        return;
-      }
       const tab = event.target.closest('[data-demo-tab]');
       if (tab) {
         demoState.activeTab = Number(tab.dataset.demoTab);
@@ -370,7 +361,7 @@
       const dlgTrigger = event.target.closest('[data-open-dialog]');
       if (dlgTrigger) {
         const canvas = dlgTrigger.closest('.xpg-canvas');
-        if (!canvas) return;
+        if (!canvas || canvas.querySelector('dialog[open]')) return;
         const dlg = document.createElement('dialog');
         dlg.className = 'xpg-dialog';
         dlg.innerHTML = `<div class="xpg-dialog-inner">
@@ -492,6 +483,8 @@
     </div>`;
   }
 
+  window.XPG.ICONS = ICONS;
+  window.XPG.icon = icon;
   window.XPG.renderCanvas = renderCanvas;
   window.XPG.hydrateCanvas = hydrateCanvas;
   window.XPG.renderAuditView = renderAuditView;

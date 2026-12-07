@@ -11,6 +11,8 @@
   <link rel="stylesheet" href="src/styles/layers.css">
   <link rel="stylesheet" href="src/styles/workbench.css">
   <link rel="stylesheet" href="src/styles/components.css">
+  <link rel="stylesheet" href="src/styles/pages.css">
+  <link rel="stylesheet" href="src/styles/pages-more.css">
 
   <!-- Unified Theme Pack -->
   <link rel="stylesheet" href="src/themes/themes.css">
@@ -24,7 +26,8 @@
     </a>
 
     <div class="view-tabs" role="tablist" aria-label="Studio workspace views">
-      <button type="button" role="tab" data-view="matrix" aria-selected="true">Component Matrix</button>
+      <button type="button" role="tab" data-view="pages" aria-selected="true">Page Previews</button>
+      <button type="button" role="tab" data-view="matrix" aria-selected="false">Component Matrix</button>
       <button type="button" role="tab" data-view="app" aria-selected="false">App Specimen</button>
       <button type="button" role="tab" data-view="split" aria-selected="false">Light × Dark</button>
       <button type="button" role="tab" data-view="compare" aria-selected="false">Compare</button>
@@ -102,6 +105,9 @@
   <script src="src/studio/registry.js"></script>
   <script src="src/studio/exporters.js"></script>
   <script src="src/studio/specimens.js"></script>
+  <script src="src/studio/shell.js"></script>
+  <script src="src/studio/pages.js"></script>
+  <script src="src/studio/pages-more.js"></script>
 
   <!-- Unified Theme Pack -->
   <script src="src/themes/themes.js"></script>

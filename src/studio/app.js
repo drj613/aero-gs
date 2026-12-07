@@ -8,7 +8,7 @@
     compareThemeId: null,
     compareLeftMode: 'light',
     compareRightMode: 'dark',
-    view: ['matrix', 'app', 'split', 'compare', 'audit'].includes(params.get('view')) ? params.get('view') : 'matrix',
+    view: ['pages', 'matrix', 'app', 'split', 'compare', 'audit'].includes(params.get('view')) ? params.get('view') : 'pages',
     mode: ['light', 'dark'].includes(params.get('mode')) ? params.get('mode') : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'),
     backdrop: 'theme',
     familyFilter: 'all',
@@ -57,6 +57,13 @@
       u.searchParams.set('theme', getActiveTheme().id);
       u.searchParams.set('view', state.view);
       u.searchParams.set('mode', state.mode);
+      if (state.view === 'pages') {
+        u.searchParams.set('page', window.XPG.pageState.page);
+        u.searchParams.set('layout', window.XPG.pageState.layout);
+      } else {
+        u.searchParams.delete('page');
+        u.searchParams.delete('layout');
+      }
       history.replaceState(null, '', u);
     } catch {}
   }
@@ -124,7 +131,15 @@
     $('sim-motion').setAttribute('aria-pressed', String(state.simReducedMotion));
 
     let html = '';
-    if (state.view === 'matrix' || state.view === 'app') {
+    if (state.view === 'pages') {
+      html = window.XPG.renderPagesView({
+        themes: filteredThemes(),
+        active: theme,
+        mode: state.mode,
+        backdrop: state.backdrop,
+        getDraft
+      });
+    } else if (state.view === 'matrix' || state.view === 'app') {
       html = `<div class="specimen-stack">
         ${window.XPG.renderCanvas(theme, {
           mode: state.mode,
@@ -176,7 +191,17 @@
     }
 
     const oldScroll = stage.scrollTop;
+    // Preserve inner scroll panes (mail list, website, settings…) across re-renders
+    const innerScroll = new Map();
+    stage.querySelectorAll('[data-keep-scroll]').forEach(el => {
+      const key = `${el.closest('.xpg-canvas')?.dataset.theme}:${el.closest('.xpg-canvas')?.dataset.appearance}:${el.dataset.keepScroll}`;
+      innerScroll.set(key, el.scrollTop);
+    });
     stage.innerHTML = html;
+    stage.querySelectorAll('[data-keep-scroll]').forEach(el => {
+      const key = `${el.closest('.xpg-canvas')?.dataset.theme}:${el.closest('.xpg-canvas')?.dataset.appearance}:${el.dataset.keepScroll}`;
+      if (innerScroll.has(key)) el.scrollTop = innerScroll.get(key);
+    });
     if (state.view === 'compare') {
       $('cmp-left-theme').value = theme.id;
       $('cmp-right-theme').value = getCompareTheme().id;
@@ -186,6 +211,10 @@
       $('cmp-right-mode').onchange = e => { state.compareRightMode = e.target.value; renderStage(); };
     }
     window.XPG.hydrateCanvas(stage, renderStage);
+    if (state.view === 'pages') {
+      window.XPG.hydratePages(stage);
+      window.XPG.fitPageThumbs(stage);
+    }
     stage.scrollTop = oldScroll;
   }
 
@@ -240,7 +269,7 @@
         <div class="rationale-block"><strong>Windows 7 Aero (${theme.sources.aero}%)</strong><div>${window.XPG.esc(r.fromAero || '—')}</div></div>
         <div class="rationale-block"><strong>Apple Liquid Glass (${theme.sources.glass}%)</strong><div>${window.XPG.esc(r.fromGlass || '—')}</div></div>
         <div class="rationale-block"><strong>Typography</strong><div>${window.XPG.esc(r.typography || '—')}</div></div>
-        <div class="rationale-block"><strong>Capabilities</strong><div class="token-code">caption: ${theme.capabilities.captionStyle} · icons: ${theme.capabilities.iconStyle} · windowControls: ${theme.capabilities.windowControls} · footerStrip: ${theme.capabilities.glassFooterStrip}</div></div>
+        <div class="rationale-block"><strong>Capabilities</strong><div class="token-code">header: ${theme.capabilities.headerStyle} · icons: ${theme.capabilities.iconStyle} · glassBottomBar: ${theme.capabilities.glassBottomBar} · fieldsets: ${theme.capabilities.groupedFieldsets}</div></div>
       `;
     } else {
       const code = state.exportFormat === 'css'
@@ -449,6 +478,30 @@
         announce(`Switched to ${next.name}`);
       }
     });
+
+    // Page Previews → studio state bridges
+    const stageEl = $('stage-scroll');
+    stageEl.addEventListener('xpg-pages-change', () => { syncUrl(); renderStage(); });
+    stageEl.addEventListener('xpg-select-theme', e => {
+      if (window.XPG.getTheme(e.detail.id)) state.activeThemeId = e.detail.id;
+      if (e.detail.mode) state.mode = e.detail.mode;
+      renderAll();
+      stageEl.scrollTop = 0;
+      announce(`Opened ${getActiveTheme().name}`);
+    });
+    stageEl.addEventListener('xpg-set-accent', e => {
+      const t = window.XPG.getTheme(e.detail.themeId) || getActiveTheme();
+      getDraft(t.id).accent = e.detail.hex;
+      renderAll();
+      announce(`Accent set to ${e.detail.hex}`);
+    });
+    stageEl.addEventListener('xpg-set-mode', e => {
+      state.mode = e.detail.mode;
+      renderAll();
+    });
+    if ('ResizeObserver' in window) {
+      new ResizeObserver(() => window.XPG.fitPageThumbs(stageEl)).observe(stageEl);
+    }
 
     renderAll();
   }
