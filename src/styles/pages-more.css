@@ -1936,7 +1936,7 @@
    PER-THEME SIGNATURE TOUCHES
    =========================================================================== */
 @layer theme {
-  /* 1. IRIS — Violet glass toolbar accents & uppercase card micro-labels */
+  /* IRIS — Violet glass toolbar accents & uppercase card micro-labels */
   [data-theme="iris"] .pg-signin-card {
     box-shadow: inset 0 1px 0 var(--xpg-rim-light), 0 22px 46px rgb(42 26 88 / 0.28);
   }
@@ -1952,26 +1952,7 @@
     border-color: color-mix(in srgb, var(--t-accent) 34%, var(--xpg-border));
   }
 
-  /* 2. LEDGER — Sapphire Aero diagonal glint & caption glow */
-  [data-theme="ledger"] .pg-signin-card {
-    background: var(--xpg-shell-bg);
-  }
-
-  [data-theme="ledger"] .pg-chat-head h2,
-  [data-theme="ledger"] .pg-checkout-title {
-    text-shadow: 0 0 8px rgb(255 255 255 / 0.72);
-  }
-
-  [data-theme="ledger"][data-appearance="dark"] .pg-chat-head h2,
-  [data-theme="ledger"][data-appearance="dark"] .pg-checkout-title {
-    text-shadow: 0 1px 4px rgb(0 0 0 / 0.8), 0 0 10px rgb(120 186 255 / 0.35);
-  }
-
-  [data-theme="ledger"] .pg-kanban-col {
-    background: color-mix(in srgb, var(--xpg-surface-sunken) 78%, var(--xpg-surface));
-  }
-
-  /* 3. GLACIER PRISM — Pill shapes & diagonal crystal streaks */
+  /* GLACIER PRISM — Pill shapes & diagonal crystal streaks */
   [data-theme="glacier-prism"] .pg-signin-card {
     background: var(--gp-streaks), var(--xpg-shell-bg);
   }
@@ -1992,7 +1973,7 @@
     background: var(--gp-horizon), var(--xpg-selection-bg);
   }
 
-  /* 4. GLACIER HALL — Airy light-weight (300) headings & crisp double inner frame */
+  /* GLACIER HALL — Airy light-weight (300) headings & crisp double inner frame */
   [data-theme="glacier-hall"] :is(
     .pg-signin-title,
     .pg-checkout-title,
@@ -2025,7 +2006,7 @@
     box-shadow: 0 0 0 1px rgb(150 215 255 / calc(var(--t-rim) * 0.2));
   }
 
-  /* 5. HILLSIDE — XP Luna cobalt accents, cream/slate headers & warm amber hover */
+  /* HILLSIDE — XP Luna cobalt accents, cream/slate headers & warm amber hover */
   [data-theme="hillside"] .pg-signin-card {
     border-radius: max(8px, var(--t-window-radius)) max(8px, var(--t-window-radius)) 4px 4px;
     background:
@@ -2075,27 +2056,5 @@
 
   [data-theme="hillside"] .pg-kanban-card:hover {
     box-shadow: var(--xpg-hover-glow);
-  }
-
-  /* 6. RELAY — Instrument monospace readouts & left-bar active indicators */
-  [data-theme="relay"] :is(
-    .pg-checkout-total,
-    .pg-checkout-plan-price,
-    .pg-checkout-step-num,
-    .pg-kanban-col-title .pg-count,
-    .pg-docs-rail-head,
-    .pg-chat-sec-label
-  ) {
-    font-family: var(--xpg-font-mono);
-  }
-
-  [data-theme="relay"] .pg-kanban-card.is-selected,
-  [data-theme="relay"] .pg-checkout-plan-opt.is-selected,
-  [data-theme="relay"] .pg-checkout-method.is-selected {
-    box-shadow: inset 4px 0 0 var(--xpg-accent-fill);
-  }
-
-  [data-theme="relay"] .pg-docs-code {
-    border-color: var(--xpg-border-strong);
   }
 }

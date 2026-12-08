@@ -494,12 +494,12 @@
     { id: 'p2', art: 'facet', pos: '30% 50%', name: 'Blue facets', file: 'IMG_2044.jpg' },
     { id: 'p3', art: 'meridian', pos: '50% 50%', name: 'Contour study I', file: 'IMG_2047.jpg', fav: true },
     { id: 'p4', art: 'nocturne', pos: '62% 40%', name: 'Silk ribbons', file: 'IMG_2052.jpg', size: 'tall' },
-    { id: 'p5', art: 'relay', pos: '45% 50%', name: 'Signal waves', file: 'IMG_2058.jpg' },
+    { id: 'p5', art: 'facet', pos: '45% 80%', name: 'Crystal edge', file: 'IMG_2058.jpg' },
     { id: 'p6', art: 'meadow', pos: '90% 85%', name: 'Marigold edge', file: 'IMG_2061.jpg', filter: 'saturate(1.25) hue-rotate(-10deg)' },
     { id: 'p7', art: 'facet', pos: '85% 30%', name: 'Prism light', file: 'IMG_2063.jpg', size: 'wide' },
     { id: 'p8', art: 'meridian', pos: '15% 75%', name: 'Contour study II', file: 'IMG_2070.jpg', filter: 'contrast(1.08) saturate(.8)' },
     { id: 'p9', art: 'nocturne', pos: '15% 70%', name: 'Night fold', file: 'IMG_2074.jpg' },
-    { id: 'p10', art: 'relay', pos: '85% 40%', name: 'Carrier', file: 'IMG_2079.jpg', fav: true },
+    { id: 'p10', art: 'meridian', pos: '85% 40%', name: 'Contour study III', file: 'IMG_2079.jpg', fav: true },
     { id: 'p11', art: 'meadow', pos: '5% 15%', name: 'Field path', file: 'IMG_2083.jpg', filter: 'sepia(.2) saturate(1.1)' }
   ];
 

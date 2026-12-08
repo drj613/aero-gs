@@ -34,40 +34,6 @@ window.XPG.registerThemePack('core', [
     }
   },
   {
-    id: 'ledger',
-    name: 'Ledger',
-    author: 'core',
-    family: 'aero-glass',
-    tagline: 'Sapphire Aero perimeter & banded register',
-    description: 'Windows 7 Photo Viewer sapphire glass with diagonal specular streaks and lower transport strip framing a crisp banded register in both light and dark modes.',
-    preview: {
-      light: 'linear-gradient(125deg, #245b9e 0%, #5b9ad6 50%, #c8dff3 100%)',
-      dark: 'linear-gradient(125deg, #0b1c36 0%, #1d4678 52%, #10243d 100%)'
-    },
-    rationale: {
-      thesis: 'Channels Windows 7 Aero Glass architecture—diagonal specular window borders, glowing caption halo, and lower glass transport strip—paired with Liquid Glass sliding tabs.',
-      fromXP: 'None — 0% XP.',
-      fromAero: 'Sapphire translucent perimeter, 118° diagonal crystal streak, caption text halo, banded Explorer table, and Photo Viewer lower glass strip with glossy orbs.',
-      fromGlass: 'Sliding optical tab lens, press-origin specular highlight, and concentric inner corners.',
-      typography: 'Segoe UI humanist sans with crisp tabular numerals and tight structural hierarchy.'
-    },
-    sources: { xp: 0, aero: 75, glass: 25 },
-    accent: '#245b9e',
-    swatches: ['#245b9e', '#1a6b8a', '#3955a3', '#236e56', '#7c4a9e'],
-    tuning: {
-      lightAngle: 118, gloss: 60, rim: 62, shadow: 14,
-      shellOpacity: 70, blur: 12, surfaceOpacity: 100, tint: 34,
-      bend: 6, zoom: 8, spring: 32,
-      windowRadius: 10, controlRadius: 5, frameWidth: 7, controlHeight: 32, spacing: 10
-    },
-    capabilities: {
-      headerStyle: 'aero',
-      glassBottomBar: true,
-      groupedFieldsets: false,
-      iconStyle: 'glossy'
-    }
-  },
-  {
     id: 'glacier-prism',
     name: 'Glacier Prism',
     author: 'core',
@@ -167,40 +133,6 @@ window.XPG.registerThemePack('core', [
       glassBottomBar: false,
       groupedFieldsets: true,
       iconStyle: 'glossy'
-    }
-  },
-  {
-    id: 'relay',
-    name: 'Relay',
-    author: 'core',
-    family: 'tri-blend',
-    tagline: 'Tactile signal instrument & glass optics',
-    description: 'Precision hardware-inspired controls, recessed sage and instrument-green status readouts, lacquered action orbs, and crisp beveled boundaries.',
-    preview: {
-      light: 'linear-gradient(135deg, #276e57 0%, #689f86 48%, #d9e7d3 100%)',
-      dark: 'linear-gradient(135deg, #0b1c15 0%, #164030 52%, #1d5742 100%)'
-    },
-    rationale: {
-      thesis: 'Fuses XP’s tactile physical bevels and high-legibility instrumentation with Aero’s framed perimeter and Liquid Glass’s fluid sliding optics.',
-      fromXP: 'Raised physical key-cap bevels, tight mechanical rhythm, and unambiguous selected state markers.',
-      fromAero: 'Tinted semi-translucent perimeter frame and reflective glass depth around opaque instrument wells.',
-      fromGlass: 'Optical tab lens, glossy lacquered circular controls, and responsive press-point lighting.',
-      typography: 'Monospace captions and telemetry paired with crisp sans-serif interface labels.'
-    },
-    sources: { xp: 35, aero: 35, glass: 30 },
-    accent: '#14775f',
-    swatches: ['#14775f', '#246b82', '#3f7644', '#a85a32', '#525da8'],
-    tuning: {
-      lightAngle: 145, gloss: 42, rim: 72, shadow: 14,
-      shellOpacity: 64, blur: 12, surfaceOpacity: 98, tint: 52,
-      bend: 9, zoom: 10, spring: 42,
-      windowRadius: 11, controlRadius: 5, frameWidth: 4, controlHeight: 32, spacing: 9
-    },
-    capabilities: {
-      headerStyle: 'aero',
-      glassBottomBar: false,
-      groupedFieldsets: true,
-      iconStyle: 'dimensional'
     }
   }
 ]);

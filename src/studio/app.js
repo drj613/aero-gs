@@ -24,10 +24,14 @@
   };
 
   try {
-    state.savedPresets = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
-  } catch {
-    state.savedPresets = [];
-  }
+    const presets = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+    if (Array.isArray(presets)) {
+      state.savedPresets = presets.filter(preset => window.XPG.getTheme(preset?.themeId));
+      if (state.savedPresets.length !== presets.length) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.savedPresets));
+      }
+    }
+  } catch {}
 
   function getActiveTheme() {
     return window.XPG.getTheme(state.activeThemeId) || window.XPG.themes[0];

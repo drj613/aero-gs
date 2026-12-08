@@ -1618,14 +1618,4 @@
     --pg-headline-weight: 300;
     --pg-headline-tracking: -0.012em;
   }
-
-  /* Relay — monospace telemetry numbers */
-  [data-theme="relay"] .xpg-metric-value,
-  [data-theme="relay"] .pg-price {
-    font-family: var(--xpg-font-mono);
-  }
-
-  [data-theme="relay"] .pg-mail-item.is-selected {
-    box-shadow: inset 4px 0 0 var(--xpg-accent-fill);
-  }
 }

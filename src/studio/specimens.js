@@ -23,7 +23,7 @@
   const SAMPLE_ITEMS = [
     { id: 'field', name: 'Field studies', medium: 'Photography', status: 'Ready', tone: 'ready', art: 'meadow', size: '4.2 MB' },
     { id: 'glass', name: 'Glass studies', medium: 'Material', status: 'In review', tone: 'review', art: 'facet', size: '2.8 MB' },
-    { id: 'signal', name: 'Signal traces', medium: 'Graphics', status: 'Ready', tone: 'ready', art: 'relay', size: '1.9 MB' },
+    { id: 'ribbon', name: 'Silk ribbons', medium: 'Graphics', status: 'Ready', tone: 'ready', art: 'nocturne', size: '1.9 MB' },
     { id: 'contour', name: 'Contour atlas', medium: 'Cartography', status: 'Draft', tone: 'draft', art: 'meridian', size: '3.4 MB' }
   ];
 
@@ -453,15 +453,17 @@
       </div>`;
     }).join('');
 
+    const backdrop = getComputedStyle(probeHost).backgroundImage;
     probeHost.remove();
 
     const rows = window.XPG.SEMANTIC_TOKENS.map(t => {
       const val = tokens[t.name] || '—';
       const isColor = t.type === 'color' && val !== '—';
+      const swatchBackground = t.name === '--xpg-backdrop' ? backdrop : val;
       return `<tr>
         <td class="token-code">${t.name}</td>
         <td>${t.group}</td>
-        <td class="token-code">${isColor ? `<span class="swatch-chip" style="background:${window.XPG.esc(val)}"></span>` : ''}${window.XPG.esc(val)}</td>
+        <td class="token-code">${isColor ? `<span class="swatch-chip" style="background:${window.XPG.esc(swatchBackground)}"></span>` : ''}${window.XPG.esc(val)}</td>
         <td style="color:var(--ui-muted)">${t.desc}</td>
       </tr>`;
     }).join('');

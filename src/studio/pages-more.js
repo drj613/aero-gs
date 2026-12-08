@@ -391,8 +391,8 @@
         ['Final Sign-off', 'Signed manifest', 'Producer', '24 hrs', 'Required', 'ready'],
         ['Post-launch patch', 'Hotfix branch', 'Engineering', '12 hrs', 'Optional', 'draft']
       ],
-      figureSrc: 'assets/relay.jpg',
-      figureCaption: 'Figure 1 — Side-by-side color grading comparison used during Round 2 client review sessions.',
+      figureSrc: 'assets/meadow.jpg',
+      figureCaption: 'Figure 1. Color grading proof for the second client review.',
       anchors: [
         { id: 'structure', label: 'Critique cadence' },
         { id: 'formats', label: 'Approval gates' },
@@ -1084,7 +1084,7 @@
     { id: 'NW-208', col: 'review', title: 'Handbook code block syntax token palette', tags: ['Tokens', 'Web App'], assignees: [['Jun Park', 2]], due: 'Oct 16', progress: 100, subtasks: '4/4', priority: 'In review', tone: 'review', comments: 4 },
     { id: 'NW-210', col: 'review', title: 'Vesper Transit icon set (48 glyphs @ 24px)', tags: ['Identity', 'A11y'], assignees: [['Lena Ortiz', 3], ['Theo Grant', 4]], due: 'Oct 17', progress: 85, subtasks: '11/13', priority: 'In review', tone: 'review', comments: 11 },
 
-    { id: 'NW-198', col: 'done', title: 'Six-theme dark mode surface luminance table', tags: ['Tokens', 'A11y'], assignees: [['Avery Chen', 1]], due: 'Oct 10', progress: 100, subtasks: '8/8', priority: 'Shipped', tone: 'ready', comments: 8 },
+    { id: 'NW-198', col: 'done', title: 'Dark mode surface luminance table', tags: ['Tokens', 'A11y'], assignees: [['Avery Chen', 1]], due: 'Oct 10', progress: 100, subtasks: '8/8', priority: 'Shipped', tone: 'ready', comments: 8 },
     { id: 'NW-201', col: 'done', title: 'Client retainer CSV exporter & audit log', tags: ['Web App'], assignees: [['Jun Park', 2]], due: 'Oct 11', progress: 100, subtasks: '5/5', priority: 'Shipped', tone: 'ready', comments: 3 },
     { id: 'NW-203', col: 'done', title: 'Solstice editorial photo crop guidelines', tags: ['Identity', 'Print'], assignees: [['Mara Quinn', 0], ['Lena Ortiz', 3]], due: 'Oct 12', progress: 100, subtasks: '6/6', priority: 'Shipped', tone: 'ready', comments: 5 }
   ];
@@ -1605,7 +1605,7 @@
         id: 'msg1', author: 'Mara Quinn', role: 'Design Lead', tone: 0, time: '9:42 AM',
         text: 'Morning team — I just wrapped the dark-mode contrast audit across Iris, Glacier Hall, and Hillside. Moving the glass highlights strictly to headers and floating toolbars made body tables way crisper.',
         reactions: [{ key: 'ok', label: '✓', count: 4, mine: true }, { key: 'star', label: '★', count: 3, mine: false }],
-        replies: { count: 5, last: '4m ago', people: [['Jun Park', 2], ['Priya Shah', 1], ['Avery Chen', 1]], preview: 'Jun Park: Confirmed AA+ (7.4:1) on Relay dark badges too.' }
+        replies: { count: 5, last: '4m ago', people: [['Jun Park', 2], ['Priya Shah', 1], ['Avery Chen', 1]], preview: 'Jun Park: I added the dark-mode badge results to the contrast audit.' }
       },
       {
         id: 'msg2', author: 'Mara Quinn', role: 'Design Lead', tone: 0, time: '9:43 AM', cont: true,

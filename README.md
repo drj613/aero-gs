@@ -21,10 +21,10 @@ A zero-build design system iteration workbench and multi-theme playground explor
 - **Stress-Test Backdrops & A11y Simulations:** Test glass legibility over Bliss Sky, Aero Aurora, Obsidian Mesh, photos, or neutral grids, and toggle Reduced Transparency, High Contrast, and Reduced Motion live.
 - **Real Token Export:** Copy or download `:root` CSS Custom Properties or W3C Design Tokens JSON (`.tokens.json`), plus save snapshots locally.
 
-## Curated Themes (6 Themes)
+## Curated themes
 
-- **Aero + Glass (0% XP):** `Iris`, `Ledger`, `Glacier Prism`, `Glacier Hall`
-- **XP + Aero + Glass:** `Hillside` (with full midnight-cobalt dark mode), `Relay`
+- **Aero + Glass (0% XP)** includes Iris, Glacier Prism, and Glacier Hall.
+- **XP + Aero + Glass** includes Hillside, with a midnight-cobalt dark mode.
 
 ## Project structure
 
@@ -53,6 +53,6 @@ A zero-build design system iteration workbench and multi-theme playground explor
     │   ├── pages-more.js       # 6 additional web-app pages (clients, projects, chat, docs, checkout, sign-in)
     │   └── app.js              # Studio state, filters, Material Lab & keyboard shortcuts
     └── themes/
-        ├── themes.js           # Unified 6-theme descriptors
+        ├── themes.js           # Core theme descriptors
         └── themes.css          # Scoped @layer theme styles (light + dark, zero nested blurs)
 ```
