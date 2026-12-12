@@ -2,11 +2,13 @@
   "name": "xpg-designsystem",
   "version": "0.1.0",
   "private": true,
-  "description": "Prism Studio — component systems and design languages blending Windows XP Luna, Windows 7 Aero, and Apple Liquid Glass.",
+  "description": "XPG Studio and a standalone CSS component kit inspired by Windows XP Luna, Windows 7 Aero, and Apple Liquid Glass.",
+  "style": "xpg.css",
   "type": "module",
   "scripts": {
     "dev": "node scripts/dev.mjs",
-    "check": "node scripts/check.mjs"
+    "build:css": "node scripts/build-css.mjs",
+    "check": "node scripts/check.mjs && node scripts/build-css.mjs --check"
   },
   "engines": {
     "node": ">=18"

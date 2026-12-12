@@ -139,11 +139,11 @@
               <label class="xpg-check-label"><input type="checkbox" class="xpg-checkbox" data-indeterminate="true"> Mixed</label>
               <label class="xpg-check-label"><input type="checkbox" class="xpg-checkbox" checked disabled> Disabled</label>
             </div>
-            <div style="display:flex;flex-wrap:wrap;gap:12px">
+            <form class="xpg-row">
               <label class="xpg-check-label"><input type="radio" class="xpg-radio" name="xpg-r-${theme.id}" value="standard" data-demo-radio ${demoState.radio === 'standard' ? 'checked' : ''}> Standard</label>
               <label class="xpg-check-label"><input type="radio" class="xpg-radio" name="xpg-r-${theme.id}" value="clear" data-demo-radio ${demoState.radio === 'clear' ? 'checked' : ''}> Clear glass</label>
               <label class="xpg-check-label"><input type="checkbox" role="switch" class="xpg-switch" data-demo-switch ${demoState.switchOn ? 'checked' : ''}> Adaptive rim</label>
-            </div>
+            </form>
           </div>
         `)}
 
@@ -416,6 +416,7 @@
     probeHost.className = 'xpg-canvas';
     probeHost.dataset.theme = theme.id;
     probeHost.dataset.appearance = mode;
+    probeHost.dataset.backdrop = 'theme';
     probeHost.style.cssText = `position:fixed;left:-9999px;top:-9999px;visibility:hidden;color-scheme:${mode};` +
       window.XPG.buildInlineStyle(theme, tuning, accent);
     document.body.appendChild(probeHost);

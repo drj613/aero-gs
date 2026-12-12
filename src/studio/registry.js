@@ -146,7 +146,7 @@
     }
   }
 
-  function buildInlineStyle(theme, tuningOverrides = {}, accentOverride = null) {
+  function materialTokens(theme, tuningOverrides = {}, accentOverride = null) {
     const merged = { ...theme.tuning, ...tuningOverrides };
     const accent = accentOverride || theme.accent;
     const entries = [['--t-accent', accent]];
@@ -154,7 +154,12 @@
       const val = merged[ctrl.id] ?? DEFAULT_TUNING[ctrl.id];
       entries.push([ctrl.varName, ctrl.css(val)]);
     }
-    entries.push(['--t-photo-filter', lensFilter(merged.bend)]);
+    return entries;
+  }
+
+  function buildInlineStyle(theme, tuningOverrides = {}, accentOverride = null) {
+    const entries = materialTokens(theme, tuningOverrides, accentOverride);
+    entries.push(['--t-photo-filter', lensFilter(tuningOverrides.bend ?? theme.tuning.bend)]);
     return entries.map(([k, v]) => `${k}:${v}`).join(';');
   }
 
@@ -197,6 +202,7 @@
     return (lighter + 0.05) / (darker + 0.05);
   }
 
+  let colorContext;
   function resolveColor(colorString, containerEl) {
     if (!colorString) return null;
     const probe = document.createElement('span');
@@ -205,7 +211,21 @@
     (containerEl || document.body).appendChild(probe);
     const computed = getComputedStyle(probe).color;
     probe.remove();
-    return parseRgba(computed);
+    const rgba = parseRgba(computed);
+    if (rgba) return rgba;
+    // A computed color-mix can serialize as color(srgb ...) or oklab(...).
+    // Let the browser convert those colors to the sRGB channels used for contrast.
+    if (!colorContext) {
+      const canvas = document.createElement('canvas');
+      canvas.width = canvas.height = 1;
+      colorContext = canvas.getContext('2d', { willReadFrequently: true });
+    }
+    if (!colorContext) return null;
+    colorContext.clearRect(0, 0, 1, 1);
+    colorContext.fillStyle = computed;
+    colorContext.fillRect(0, 0, 1, 1);
+    const [r, g, b, alpha] = colorContext.getImageData(0, 0, 1, 1).data;
+    return { r, g, b, a: alpha / 255 };
   }
 
   function esc(str) {
@@ -213,21 +233,6 @@
       '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
     })[ch]);
   }
-
-  // Track pointer press position for Liquid Glass press-origin radial specular glow
-  document.addEventListener('pointerdown', event => {
-    const btn = event.target.closest('.xpg-btn:not(:disabled)');
-    if (!btn) return;
-    const rect = btn.getBoundingClientRect();
-    btn.style.setProperty('--press-x', `${Math.round(event.clientX - rect.left)}px`);
-    btn.style.setProperty('--press-y', `${Math.round(event.clientY - rect.top)}px`);
-  });
-
-  document.addEventListener('keydown', event => {
-    if (!event.target.matches?.('.xpg-btn') || !['Enter', ' '].includes(event.key)) return;
-    event.target.style.removeProperty('--press-x');
-    event.target.style.removeProperty('--press-y');
-  });
 
   window.XPG = {
     packs,
@@ -238,6 +243,7 @@
     registerThemePack,
     getTheme: id => themes.find(t => t.id === id),
     lensFilter,
+    materialTokens,
     buildInlineStyle,
     parseRgba,
     compositeOver,

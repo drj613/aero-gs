@@ -10,6 +10,7 @@
   <!-- Explicit CSS Cascade Layers -->
   <link rel="stylesheet" href="src/styles/layers.css">
   <link rel="stylesheet" href="src/styles/workbench.css">
+  <link rel="stylesheet" href="src/styles/catalog.css">
   <link rel="stylesheet" href="src/styles/components.css">
   <link rel="stylesheet" href="src/styles/pages.css">
   <link rel="stylesheet" href="src/styles/pages-more.css">
@@ -19,45 +20,48 @@
 </head>
 <body>
   <header class="studio-header">
-    <a class="studio-brand" href="./index.html">
-      <img src="assets/prism.svg" alt="">
-      <span>XPG Studio</span>
-      <span class="studio-badge">v2</span>
-    </a>
-
-    <div class="view-tabs" role="tablist" aria-label="Studio workspace views">
-      <button type="button" role="tab" data-view="pages" aria-selected="true">Page Previews</button>
-      <button type="button" role="tab" data-view="matrix" aria-selected="false">Component Matrix</button>
-      <button type="button" role="tab" data-view="app" aria-selected="false">App Specimen</button>
-      <button type="button" role="tab" data-view="split" aria-selected="false">Light × Dark</button>
-      <button type="button" role="tab" data-view="compare" aria-selected="false">Compare</button>
-      <button type="button" role="tab" data-view="audit" aria-selected="false">Tokens &amp; WCAG</button>
+    <div class="brand-group">
+      <button type="button" id="toggle-left" class="icon-control" aria-label="Toggle theme library" aria-controls="studio-library" aria-expanded="true" title="Toggle library" data-icon="panel"></button>
+      <a class="studio-brand" href="./index.html">
+        <img src="assets/prism.svg" alt="">
+        <span>XPG Studio</span>
+      </a>
     </div>
-
+    <nav class="view-tabs" aria-label="Workspace">
+      <button type="button" data-view="components">Components</button>
+      <button type="button" data-view="pages">Pages</button>
+      <button type="button" data-view="matrix">Matrix</button>
+      <button type="button" data-view="app">Specimen</button>
+      <button type="button" data-view="split">Light × Dark</button>
+      <button type="button" data-view="compare">Compare</button>
+      <button type="button" data-view="audit">Tokens &amp; WCAG</button>
+    </nav>
     <div class="header-actions">
-      <button type="button" class="ui-btn" id="toggle-left" title="Toggle theme library">Library</button>
-      <button type="button" class="ui-btn" id="toggle-right" title="Toggle inspector">Inspector</button>
+      <button type="button" class="ui-btn" id="toggle-right" aria-controls="studio-inspector" aria-expanded="false" aria-label="Customize" title="Customize"><span data-icon="tune"></span><span class="action-text">Customize</span></button>
+      <a class="ui-btn ui-btn-primary" id="get-css" href="xpg.css" download="xpg.css" aria-label="Download CSS" title="Download xpg.css"><span data-icon="download"></span><span>Download CSS</span></a>
+      <button type="button" class="ui-btn ui-btn-primary" id="use-theme" hidden aria-label="Use theme" title="Use theme"><span data-icon="code"></span><span>Use theme</span></button>
     </div>
   </header>
 
   <div class="studio-shell" id="studio-shell">
-    <!-- Left Rail: Curated & Author Theme Library -->
-    <aside class="rail rail-left" aria-label="Theme library">
-      <div class="rail-head">
+    <aside class="rail rail-left" id="studio-library" aria-label="Theme library">
+      <div class="rail-scroll">
         <div class="rail-title-row">
-          <span class="rail-title">Themes</span>
-          <span class="studio-badge" id="theme-count">0</span>
+          <h2 class="rail-title">Themes</h2>
+          <button type="button" class="icon-control" id="toggle-filters" aria-label="Filter themes" aria-expanded="false" aria-controls="family-filters" title="Filter themes" data-icon="filter"></button>
         </div>
-        <div class="filter-row" role="group" aria-label="Filter by blend family">
+        <div id="family-filters" class="filter-row" role="group" aria-label="Filter by blend family" hidden>
           <button type="button" class="chip-btn" data-family-filter="all" aria-pressed="true">All</button>
-          <button type="button" class="chip-btn" data-family-filter="aero-glass" aria-pressed="false">Aero + Glass (0% XP)</button>
+          <button type="button" class="chip-btn" data-family-filter="aero-glass" aria-pressed="false">Aero + Glass</button>
           <button type="button" class="chip-btn" data-family-filter="tri-blend" aria-pressed="false">XP + Aero + Glass</button>
+          <span class="sr-only" id="theme-count" aria-live="polite"></span>
         </div>
+        <div id="theme-list"></div>
+        <nav id="component-nav" aria-label="Components"></nav>
       </div>
-      <div class="rail-scroll" id="theme-list"></div>
+      <button type="button" id="quick-start" class="side-link"><span data-icon="book"></span>Quick start<span data-icon="next"></span></button>
     </aside>
 
-    <!-- Center Stage -->
     <main class="stage">
       <div class="stage-toolbar">
         <div class="stage-group">
@@ -66,38 +70,54 @@
             <option value="light">Light</option>
             <option value="dark">Dark</option>
           </select>
-
-          <label class="stage-label" for="backdrop-select">Backdrop</label>
-          <select class="ui-select" id="backdrop-select"></select>
         </div>
-
-        <div class="stage-group" role="group" aria-label="Accessibility simulations">
-          <span class="stage-label">Simulate:</span>
-          <button type="button" class="ui-btn" id="sim-opaque" aria-pressed="false">Reduce Transparency</button>
-          <button type="button" class="ui-btn" id="sim-contrast" aria-pressed="false">High Contrast</button>
-          <button type="button" class="ui-btn" id="sim-motion" aria-pressed="false">Reduce Motion</button>
+        <div class="preview-options">
+          <div class="stage-group">
+            <label class="stage-label" for="backdrop-select">Backdrop</label>
+            <select class="ui-select" id="backdrop-select"></select>
+          </div>
+          <div class="stage-group" role="group" aria-label="Accessibility simulations">
+            <button type="button" class="ui-btn" id="sim-opaque" aria-pressed="false">Reduce transparency</button>
+            <button type="button" class="ui-btn" id="sim-contrast" aria-pressed="false">High contrast</button>
+            <button type="button" class="ui-btn" id="sim-motion" aria-pressed="false">Reduce motion</button>
+          </div>
         </div>
       </div>
-
       <div class="stage-scroll" id="stage-scroll"></div>
     </main>
+    <button type="button" class="rail-scrim" id="rail-scrim" aria-label="Close panel" tabindex="-1"></button>
 
-    <!-- Right Rail: Material Lab, Design Rationale & Real Token Export -->
-    <aside class="rail rail-right" aria-label="Design inspector">
+    <aside class="rail rail-right" id="studio-inspector" aria-label="Design inspector">
       <div class="rail-head">
         <div class="rail-title-row">
-          <span class="rail-title">Inspector</span>
+          <span class="rail-title">Customize</span>
           <button type="button" class="ui-btn" id="btn-reset-all" title="Reset material tuning">Reset</button>
+          <button type="button" class="icon-control" id="close-inspector" aria-label="Close inspector" data-icon="close"></button>
         </div>
-        <div class="inspector-tabs" role="tablist" aria-label="Inspector tabs">
-          <button type="button" role="tab" data-inspector-tab="lab" aria-selected="true">Material Lab</button>
-          <button type="button" role="tab" data-inspector-tab="notes" aria-selected="false">Rationale</button>
-          <button type="button" role="tab" data-inspector-tab="export" aria-selected="false">Export</button>
+        <div class="inspector-tabs" role="group" aria-label="Inspector">
+          <button type="button" data-inspector-tab="lab" aria-pressed="true">Material Lab</button>
+          <button type="button" data-inspector-tab="notes" aria-pressed="false">Rationale</button>
+          <button type="button" data-inspector-tab="export" aria-pressed="false">Export</button>
         </div>
       </div>
       <div class="rail-scroll" id="inspector-body"></div>
     </aside>
   </div>
+
+  <dialog id="source-dialog" class="source-dialog" aria-labelledby="source-title">
+    <div class="source-head">
+      <h2 id="source-title"></h2>
+      <form method="dialog"><button class="icon-control" aria-label="Close" data-icon="close"></button></form>
+    </div>
+    <p id="source-intro">Save <a href="xpg.css" download="xpg.css">xpg.css</a> beside your HTML file. Link it once, then paste the example into the body.</p>
+    <div class="source-link"><code>&lt;link rel="stylesheet" href="xpg.css"&gt;</code></div>
+    <p id="source-asset" hidden>Use your own image or save <a href="assets/alpine.jpg" download="alpine.jpg">alpine.jpg</a> in your assets folder.</p>
+    <textarea id="source-code" aria-label="Example HTML" readonly spellcheck="false"></textarea>
+    <div class="source-actions">
+      <span id="copy-status" role="status"></span>
+      <button type="button" class="ui-btn ui-btn-primary" id="copy-code"><span data-icon="copy"></span>Copy HTML</button>
+    </div>
+  </dialog>
 
   <div id="sr-status" class="sr-only" role="status" aria-live="polite"></div>
 
@@ -113,6 +133,7 @@
   <script src="src/themes/themes.js"></script>
 
   <!-- Studio App Boot -->
+  <script src="src/studio/catalog.js"></script>
   <script src="src/studio/app.js"></script>
 </body>
 </html>

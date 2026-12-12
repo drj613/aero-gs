@@ -47,6 +47,10 @@ for (const file of cssFiles) {
 }
 
 for (const file of jsFiles) {
+  const text = await fs.readFile(file, 'utf8');
+  for (const match of text.matchAll(/(?:src|href)="(assets\/[^"$]+)"/g)) {
+    await assertExists(path.resolve(root, match[1]), file);
+  }
   try {
     execFileSync(process.execPath, ['--check', file], { stdio: 'pipe' });
   } catch (err) {

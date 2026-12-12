@@ -4,7 +4,7 @@ window.XPG.registerThemePack('core', [
     name: 'Iris',
     author: 'core',
     family: 'aero-glass',
-    tagline: 'Violet glass toolbar & solid gallery',
+    tagline: 'Soft violet glass, rounded controls, and a plum dark mode.',
     description: 'Floating Liquid Glass toolbars and segmented controls perched above crisp, opaque gallery cards with Aero glossy icon badges and plum dark surfaces.',
     preview: {
       light: 'linear-gradient(127deg, #bfe8f4, #d0d7f8 48%, #ebdcf4 82%)',
@@ -24,7 +24,7 @@ window.XPG.registerThemePack('core', [
       lightAngle: 148, gloss: 48, rim: 76, shadow: 16,
       shellOpacity: 52, blur: 14, surfaceOpacity: 100, tint: 24,
       bend: 9, zoom: 16, spring: 65,
-      windowRadius: 17, controlRadius: 10, frameWidth: 4, controlHeight: 36, spacing: 14
+      windowRadius: 20, controlRadius: 11, frameWidth: 5, controlHeight: 38, spacing: 14
     },
     capabilities: {
       headerStyle: 'aero',
@@ -38,7 +38,7 @@ window.XPG.registerThemePack('core', [
     name: 'Glacier Prism',
     author: 'core',
     family: 'aero-glass',
-    tagline: 'Crystalline Aero streaks & fluid lenses',
+    tagline: 'Crystal blue glass, sculpted pills, and bright reflections.',
     description: 'Zero-XP fusion pairing Windows 7 Aero’s diagonal specular glass streaks, diamond-cut double bevels, and Photo-Viewer glass deck with Apple Liquid Glass’s pill controls and luminous rims.',
     preview: {
       light: 'linear-gradient(145deg, #0b5cb5 0%, #2b9be3 45%, #9be2fa 100%)',
@@ -58,7 +58,7 @@ window.XPG.registerThemePack('core', [
       lightAngle: 130, gloss: 78, rim: 84, shadow: 18,
       shellOpacity: 54, blur: 14, surfaceOpacity: 97, tint: 46,
       bend: 10, zoom: 16, spring: 60,
-      windowRadius: 14, controlRadius: 9, frameWidth: 8, controlHeight: 34, spacing: 12
+      windowRadius: 16, controlRadius: 9, frameWidth: 6, controlHeight: 36, spacing: 13
     },
     capabilities: {
       headerStyle: 'aero',
@@ -72,7 +72,7 @@ window.XPG.registerThemePack('core', [
     name: 'Glacier Hall',
     author: 'core',
     family: 'aero-glass',
-    tagline: 'Architectural ice frame & fused glass pill',
+    tagline: 'Frosted steel, fine bevels, and an airy type scale.',
     description: 'Zero-XP synthesis where Aero handles fixed architectural structure—wide icy perimeter, double inner edge, diagonal streaks—and Liquid Glass fuses caption buttons and moving lenses into clear glass pills.',
     preview: {
       light: 'linear-gradient(155deg, #e8f5fc 0%, #a9d5ec 52%, #5a9bc4 100%)',
@@ -86,13 +86,13 @@ window.XPG.registerThemePack('core', [
       typography: 'Segoe UI Variable with airy light-weight (300) instruction headings.'
     },
     sources: { xp: 0, aero: 62, glass: 38 },
-    accent: '#0b6aa8',
-    swatches: ['#0b6aa8', '#0e7490', '#1d4ed8', '#4338ca', '#0f766e'],
+    accent: '#126b79',
+    swatches: ['#126b79', '#0e7490', '#1d4ed8', '#4338ca', '#0f766e'],
     tuning: {
       lightAngle: 125, gloss: 72, rim: 80, shadow: 18,
       shellOpacity: 54, blur: 14, surfaceOpacity: 100, tint: 35,
       bend: 10, zoom: 12, spring: 40,
-      windowRadius: 14, controlRadius: 6, frameWidth: 9, controlHeight: 32, spacing: 12
+      windowRadius: 12, controlRadius: 5, frameWidth: 7, controlHeight: 36, spacing: 14
     },
     capabilities: {
       headerStyle: 'aero',
@@ -106,15 +106,15 @@ window.XPG.registerThemePack('core', [
     name: 'Hillside',
     author: 'core',
     family: 'tri-blend',
-    tagline: 'Cobalt Luna Explorer + real dark mode',
-    description: 'Windows XP Luna cobalt shoulders, red Close, cream toolbar, pale Default button with blue inner rim, segmented green progress, Liquid Glass lenses, and a full midnight-cobalt dark mode.',
+    tagline: 'Cobalt title bars, warm ivory panels, and a segmented green progress bar.',
+    description: 'Windows XP Luna cobalt shoulders, cream toolbar, pale Default button with blue inner rim, segmented green progress, Liquid Glass lenses, and a full midnight-cobalt dark mode.',
     preview: {
       light: 'linear-gradient(180deg, #2764c4 0%, #5899fb 36%, #ece9d8 37%, #ffffff 100%)',
       dark: 'linear-gradient(180deg, #122b58 0%, #244f94 36%, #232a36 37%, #151b26 100%)'
     },
     rationale: {
       thesis: 'Preserves XP Luna’s unmistakable color-coded hierarchy and soft-plastic tactility, introduces a full twilight dark palette, and layers Liquid Glass onto modern segmented controls and photo lenses.',
-      fromXP: 'Rounded cobalt top shoulders with tight bottom corners, glossy red Close, cream toolbar strip (slate in dark mode), pale Default/Enter button with blue inner rim, warm amber hover, and green segmented progress.',
+      fromXP: 'Rounded cobalt top shoulders with tight bottom corners, cream toolbar strip (slate in dark mode), pale Default/Enter button with blue inner rim, warm amber hover, and green segmented progress.',
       fromAero: 'Subtle glassy sheen on caption buttons, circular transport orbs, and polished surface depth.',
       fromGlass: 'Sliding frosted tab lens, lens slider thumb, and press-origin specular light.',
       typography: 'Bold Trebuchet MS captions over crisp Tahoma / Verdana UI controls.'

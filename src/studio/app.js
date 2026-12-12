@@ -2,13 +2,18 @@
   const $ = id => document.getElementById(id);
   const STORAGE_KEY = 'xpg-studio-v2-presets';
 
+  const { catalog, esc, icon } = window.XPG;
+  const compact = matchMedia('(max-width: 820px)');
   const params = new URLSearchParams(location.search);
   const state = {
     activeThemeId: params.get('theme') || null,
     compareThemeId: null,
     compareLeftMode: 'light',
     compareRightMode: 'dark',
-    view: ['pages', 'matrix', 'app', 'split', 'compare', 'audit'].includes(params.get('view')) ? params.get('view') : 'pages',
+    view: ['pages', 'matrix', 'app', 'split', 'compare', 'audit', 'components'].includes(params.get('view'))
+      ? params.get('view')
+      : params.has('page') || params.has('layout') ? 'pages' : 'components',
+    component: catalog.examples.find(item => item.id === params.get('component'))?.id || 'all',
     mode: ['light', 'dark'].includes(params.get('mode')) ? params.get('mode') : (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'),
     backdrop: 'theme',
     familyFilter: 'all',
@@ -17,8 +22,8 @@
     simOpaque: false,
     simContrast: false,
     simReducedMotion: false,
-    hideLeft: false,
-    hideRight: false,
+    hideLeft: compact.matches,
+    hideRight: true,
     drafts: {}, // themeId -> { tuning: {}, accent: null }
     savedPresets: []
   };
@@ -61,6 +66,8 @@
       u.searchParams.set('theme', getActiveTheme().id);
       u.searchParams.set('view', state.view);
       u.searchParams.set('mode', state.mode);
+      if (state.view === 'components' && state.component !== 'all') u.searchParams.set('component', state.component);
+      else u.searchParams.delete('component');
       if (state.view === 'pages') {
         u.searchParams.set('page', window.XPG.pageState.page);
         u.searchParams.set('layout', window.XPG.pageState.layout);
@@ -78,6 +85,7 @@
   }
 
   function renderLibrary() {
+    const focused = document.activeElement.dataset;
     const list = filteredThemes();
     const active = getActiveTheme();
     $('theme-count').textContent = `${list.length} / ${window.XPG.themes.length}`;
@@ -86,32 +94,77 @@
       b.setAttribute('aria-pressed', String(b.dataset.familyFilter === state.familyFilter));
     });
 
-    $('theme-list').innerHTML = list.map(t => {
-      const total = Math.max(1, t.sources.xp + t.sources.aero + t.sources.glass);
-      const xpPct = Math.round((t.sources.xp / total) * 100);
-      const aeroPct = Math.round((t.sources.aero / total) * 100);
-      const glassPct = Math.max(0, 100 - xpPct - aeroPct);
-      const swatchBg = (t.preview && t.preview[state.mode]) || `linear-gradient(135deg, ${t.accent}, #1e293b)`;
-      return `<button type="button" class="theme-item" data-pick-theme="${t.id}" aria-pressed="${active?.id === t.id}">
-        <div class="theme-mini-preview" style="background:${swatchBg}">
-          <span class="theme-mini-pill"><span class="theme-mini-dot" style="background:${t.accent}"></span>${window.XPG.esc(t.name)}</span>
-          ${t.sources.xp === 0 ? '<span class="zero-xp-pill">0% XP</span>' : ''}
-        </div>
-        <div class="theme-item-head">
-          <span class="theme-item-name">${window.XPG.esc(t.name)}</span>
-        </div>
-        <div class="theme-item-tagline">${window.XPG.esc(t.tagline)}</div>
-        <div class="ratio-bar" aria-hidden="true">
-          ${t.sources.xp > 0 ? `<span class="ratio-xp" style="width:${xpPct}%"></span>` : ''}
-          ${t.sources.aero > 0 ? `<span class="ratio-aero" style="width:${aeroPct}%"></span>` : ''}
-          ${t.sources.glass > 0 ? `<span class="ratio-glass" style="width:${glassPct}%"></span>` : ''}
-        </div>
-        <div class="ratio-legend">
-          <span>XP ${t.sources.xp} · A7 ${t.sources.aero} · LG ${t.sources.glass}</span>
-          <span>${t.family === 'aero-glass' ? 'Aero+Glass' : 'Tri-Blend'}</span>
-        </div>
+    $('theme-list').innerHTML = list.map(theme => {
+      const preview = theme.preview?.[state.mode] || theme.accent;
+      return `<button type="button" class="theme-item" data-pick-theme="${theme.id}" aria-pressed="${active.id === theme.id}" title="${esc(theme.tagline)}">
+        <span class="theme-mini-preview" style="--preview:${preview}"></span>
+        ${esc(theme.name)}${icon('check')}
       </button>`;
     }).join('');
+    $('component-nav').innerHTML = catalog.navigation(state.view === 'components' ? state.component : null);
+    if (focused.pickTheme) $('theme-list').querySelector('[aria-pressed="true"]')?.focus({ preventScroll: true });
+    if (focused.component) $('component-nav').querySelector('[aria-current="page"]')?.focus({ preventScroll: true });
+  }
+
+  function updateCatalogSource() {
+    const theme = getActiveTheme();
+    const draft = getDraft(theme.id);
+    const code = document.querySelector('.example-source code');
+    if (code) code.textContent = catalog.source(state.component, theme, state.mode, draft);
+    document.querySelectorAll('[data-catalog-accent]').forEach(button => {
+      button.setAttribute('aria-pressed', String(button.dataset.catalogAccent === (draft.accent || theme.accent)));
+    });
+  }
+
+  function showSource(id) {
+    const example = catalog.examples.find(item => item.id === id);
+    const theme = getActiveTheme();
+    $('source-title').textContent = example ? example.name : 'Quick start';
+    $('source-code').value = catalog.source(id, theme, state.mode, getDraft(theme.id));
+    $('source-asset').hidden = id !== 'card';
+    $('copy-status').textContent = '';
+    $('source-dialog').showModal();
+  }
+
+  async function copyExample(id) {
+    const theme = getActiveTheme();
+    const value = id ? catalog.source(id, theme, state.mode, getDraft(theme.id)) : $('source-code').value;
+    try {
+      await navigator.clipboard.writeText(value);
+      if (id) {
+        const button = document.querySelector('[data-copy]');
+        if (button) {
+          button.innerHTML = icon('check');
+          setTimeout(() => { button.innerHTML = icon('copy'); }, 1600);
+        }
+        announce('HTML copied.');
+      } else {
+        $('copy-status').textContent = 'HTML copied.';
+      }
+    } catch {
+      if (id) showSource(id);
+      $('source-code').select();
+      $('copy-status').textContent = 'Selected. Press Ctrl+C or ⌘C to copy.';
+    }
+  }
+
+  function updatePanels() {
+    const shell = $('studio-shell');
+    shell.classList.toggle('hide-left', state.hideLeft);
+    shell.classList.toggle('hide-right', state.hideRight);
+    $('toggle-left').setAttribute('aria-expanded', String(!state.hideLeft));
+    $('toggle-right').setAttribute('aria-expanded', String(!state.hideRight));
+    $('studio-library').inert = state.hideLeft;
+    $('studio-inspector').inert = state.hideRight;
+    document.querySelector('.stage').inert = compact.matches && (!state.hideLeft || !state.hideRight);
+  }
+
+  function closePanels() {
+    const inspectorOpen = !state.hideRight;
+    state.hideRight = true;
+    if (compact.matches) state.hideLeft = true;
+    updatePanels();
+    $(inspectorOpen ? 'toggle-right' : 'toggle-left').focus();
   }
 
   function renderStage() {
@@ -126,7 +179,7 @@
     document.documentElement.dataset.studioAppearance = state.mode;
 
     document.querySelectorAll('[data-view]').forEach(b => {
-      b.setAttribute('aria-selected', String(b.dataset.view === state.view));
+      b.setAttribute('aria-current', b.dataset.view === state.view ? 'page' : 'false');
     });
     $('mode-select').value = state.mode;
     $('backdrop-select').value = state.backdrop;
@@ -134,8 +187,18 @@
     $('sim-contrast').setAttribute('aria-pressed', String(state.simContrast));
     $('sim-motion').setAttribute('aria-pressed', String(state.simReducedMotion));
 
+    const isCatalog = state.view === 'components';
+    stage.classList.toggle('is-catalog', isCatalog);
+    const toolbar = document.querySelector('.stage-toolbar');
+    toolbar.hidden = isCatalog;
+    const options = document.querySelector('.preview-options');
+    const optionsHost = isCatalog ? document.querySelector('#studio-inspector .rail-head') : toolbar;
+    if (options.parentNode !== optionsHost) optionsHost.append(options);
+
     let html = '';
-    if (state.view === 'pages') {
+    if (isCatalog) {
+      html = catalog.render(theme, state.mode, draft, state.component, state.backdrop);
+    } else if (state.view === 'pages') {
       html = window.XPG.renderPagesView({
         themes: filteredThemes(),
         active: theme,
@@ -201,7 +264,14 @@
       const key = `${el.closest('.xpg-canvas')?.dataset.theme}:${el.closest('.xpg-canvas')?.dataset.appearance}:${el.dataset.keepScroll}`;
       innerScroll.set(key, el.scrollTop);
     });
+    const existing = stage.querySelector('.catalog-grid');
     stage.innerHTML = html;
+    // Keep edited fields, native selections and disclosure state while comparing themes.
+    const next = stage.querySelector('.catalog-grid');
+    if (existing && next && existing.dataset.group === next.dataset.group) {
+      next.replaceWith(existing);
+      updateCatalogSource();
+    }
     stage.querySelectorAll('[data-keep-scroll]').forEach(el => {
       const key = `${el.closest('.xpg-canvas')?.dataset.theme}:${el.closest('.xpg-canvas')?.dataset.appearance}:${el.dataset.keepScroll}`;
       if (innerScroll.has(key)) el.scrollTop = innerScroll.get(key);
@@ -229,7 +299,7 @@
     const activeAccent = draft.accent || theme.accent;
 
     document.querySelectorAll('[data-inspector-tab]').forEach(b => {
-      b.setAttribute('aria-selected', String(b.dataset.inspectorTab === state.inspectorTab));
+      b.setAttribute('aria-pressed', String(b.dataset.inspectorTab === state.inspectorTab));
     });
 
     const container = $('inspector-body');
@@ -286,7 +356,7 @@
             <button type="button" class="chip-btn" data-export-fmt="css" aria-pressed="${state.exportFormat === 'css'}">CSS Variables</button>
             <button type="button" class="chip-btn" data-export-fmt="json" aria-pressed="${state.exportFormat === 'json'}">W3C Tokens JSON</button>
           </div>
-          <textarea class="code-export" id="export-output" readonly>${window.XPG.esc(code)}</textarea>
+          <textarea class="code-export" id="export-output" aria-label="Exported tokens" readonly>${window.XPG.esc(code)}</textarea>
           <div style="display:flex;gap:6px">
             <button type="button" class="ui-btn ui-btn-primary" id="btn-copy-export" style="flex:1;justify-content:center">Copy</button>
             <button type="button" class="ui-btn" id="btn-dl-export" style="flex:1;justify-content:center">Download</button>
@@ -318,6 +388,7 @@
       document.querySelectorAll(`.stage-scroll .xpg-canvas[data-theme="${theme.id}"]`).forEach(el => {
         el.setAttribute('style', style);
       });
+      if (state.view === 'components') updateCatalogSource();
     });
   }
 
@@ -325,15 +396,49 @@
     if (!state.activeThemeId || !window.XPG.getTheme(state.activeThemeId)) {
       state.activeThemeId = window.XPG.themes[0]?.id || null;
     }
-    $('studio-shell').classList.toggle('hide-left', state.hideLeft);
-    $('studio-shell').classList.toggle('hide-right', state.hideRight);
+    updatePanels();
     syncUrl();
     renderLibrary();
     renderStage();
     renderInspector();
   }
 
+  // Track pointer press position for Liquid Glass press-origin radial specular glow
+  document.addEventListener('pointerdown', event => {
+    const btn = event.target.closest('.xpg-btn:not(:disabled)');
+    if (!btn) return;
+    const rect = btn.getBoundingClientRect();
+    btn.style.setProperty('--press-x', `${Math.round(event.clientX - rect.left)}px`);
+    btn.style.setProperty('--press-y', `${Math.round(event.clientY - rect.top)}px`);
+  });
+
+  document.addEventListener('keydown', event => {
+    if (!event.target.matches?.('.xpg-btn') || !['Enter', ' '].includes(event.key)) return;
+    event.target.style.removeProperty('--press-x');
+    event.target.style.removeProperty('--press-y');
+  });
+
   function init() {
+    document.querySelectorAll('[data-icon]').forEach(el => { el.innerHTML = icon(el.dataset.icon); });
+    if (location.protocol === 'file:') {
+      $('get-css').hidden = true;
+      $('use-theme').hidden = false;
+      $('use-theme').onclick = () => showSource(state.view === 'components' ? state.component : null);
+      $('source-intro').innerHTML = 'Copy the <a href="xpg.css">xpg.css</a> file beside this studio’s index.html into your project. Put this link in the head and the example in the body.';
+      for (const link of $('source-dialog').querySelectorAll('a')) {
+        link.removeAttribute('download');
+        link.target = '_blank';
+        link.rel = 'noopener';
+      }
+    }
+    $('quick-start').onclick = () => showSource();
+    $('copy-code').onclick = () => copyExample();
+    $('toggle-filters').onclick = () => {
+      const filters = $('family-filters');
+      filters.hidden = !filters.hidden;
+      $('toggle-filters').setAttribute('aria-expanded', String(!filters.hidden));
+    };
+
     // Populate backdrop select
     $('backdrop-select').innerHTML = window.XPG.BACKDROPS.map(b =>
       `<option value="${b.id}">${b.label}</option>`
@@ -344,12 +449,32 @@
       const btn = e.target.closest('[data-view]');
       if (!btn) return;
       state.view = btn.dataset.view;
+      if (state.view === 'components') state.component = 'all';
+      if (compact.matches) state.hideRight = state.hideLeft = true;
       renderAll();
+      $('stage-scroll').scrollTop = 0;
     };
 
     // Header toggles
-    $('toggle-left').onclick = () => { state.hideLeft = !state.hideLeft; renderAll(); };
-    $('toggle-right').onclick = () => { state.hideRight = !state.hideRight; renderAll(); };
+    compact.addEventListener('change', () => {
+      state.hideLeft = compact.matches;
+      state.hideRight = true;
+      updatePanels();
+    });
+    $('toggle-left').onclick = () => {
+      state.hideLeft = !state.hideLeft;
+      if (compact.matches) state.hideRight = true;
+      updatePanels();
+      if (compact.matches && !state.hideLeft) $('toggle-filters').focus();
+    };
+    $('toggle-right').onclick = () => {
+      state.hideRight = !state.hideRight;
+      if (compact.matches) state.hideLeft = true;
+      updatePanels();
+      if (!state.hideRight) $('close-inspector').focus();
+    };
+    $('close-inspector').onclick = closePanels;
+    $('rail-scrim').onclick = closePanels;
     $('mode-select').onchange = e => { state.mode = e.target.value; renderAll(); };
     $('backdrop-select').onchange = e => { state.backdrop = e.target.value; renderStage(); };
     $('sim-opaque').onclick = () => { state.simOpaque = !state.simOpaque; renderStage(); };
@@ -365,10 +490,25 @@
     // Left library filters & theme picker
     document.querySelector('.rail-left').onclick = e => {
       const ff = e.target.closest('[data-family-filter]');
-      if (ff) { state.familyFilter = ff.dataset.familyFilter; renderLibrary(); return; }
+      if (ff) {
+        state.familyFilter = ff.dataset.familyFilter;
+        renderLibrary();
+        if (state.view === 'pages') renderStage();
+        return;
+      }
+      const component = e.target.closest('[data-component]');
+      if (component) {
+        state.component = component.dataset.component;
+        state.view = 'components';
+        if (compact.matches) closePanels();
+        renderAll();
+        $('stage-scroll').scrollTop = 0;
+        return;
+      }
       const pick = e.target.closest('[data-pick-theme]');
       if (pick) {
         state.activeThemeId = pick.dataset.pickTheme;
+        if (compact.matches) closePanels();
         renderAll();
         announce(`Selected theme ${getActiveTheme().name}`);
       }
@@ -402,7 +542,10 @@
     });
 
     $('inspector-body').addEventListener('change', e => {
-      if (e.target.matches('[data-lab-ctrl], #custom-accent')) renderInspector();
+      if (!e.target.matches('[data-lab-ctrl], #custom-accent')) return;
+      const focused = document.activeElement === e.target;
+      renderInspector();
+      if (focused) $(e.target.id).focus({ preventScroll: true });
     });
 
     $('inspector-body').addEventListener('click', async e => {
@@ -471,6 +614,11 @@
 
     // Keyboard cycling with [ and ]
     document.addEventListener('keydown', e => {
+      if (document.querySelector('dialog[open]')) return;
+      if (e.key === 'Escape' && (!state.hideRight || compact.matches && !state.hideLeft)) {
+        closePanels();
+        return;
+      }
       if (e.target.closest('input, select, textarea, [contenteditable]')) return;
       if (e.key === '[' || e.key === ']') {
         const list = filteredThemes();
@@ -485,6 +633,24 @@
 
     // Page Previews → studio state bridges
     const stageEl = $('stage-scroll');
+    stageEl.addEventListener('click', event => {
+      if (!event.target.closest('.catalog')) return;
+      const button = event.target.closest('button');
+      if (!button) return;
+      const { source, copy, mode, catalogAccent } = button.dataset;
+      if (source) showSource(source);
+      if (copy) copyExample(copy);
+      if (mode || catalogAccent) {
+        if (mode) state.mode = mode;
+        if (catalogAccent) getDraft(getActiveTheme().id).accent = catalogAccent;
+        renderAll();
+        const selector = mode ? `[data-mode="${mode}"]` : `[data-catalog-accent="${catalogAccent}"]`;
+        stageEl.querySelector(selector).focus({ preventScroll: true });
+      }
+      if (button.hasAttribute('commandfor') && !('commandForElement' in button)) {
+        $(button.getAttribute('commandfor')).showModal();
+      }
+    });
     stageEl.addEventListener('xpg-pages-change', () => { syncUrl(); renderStage(); });
     stageEl.addEventListener('xpg-select-theme', e => {
       if (window.XPG.getTheme(e.detail.id)) state.activeThemeId = e.detail.id;
